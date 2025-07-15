@@ -14,8 +14,8 @@ class CoredataViewModel: ObservableObject{
         schedules = CoreDataModel.shared.fetchAllSchedule()
     }
     
-    func createSchedule(title: String, descriptions: String, date: Date){
-        let result = CoreDataModel.shared.createSchedule(title: title, descriptions: descriptions, date: date)
+    func createSchedule(title: String, desc: String, date: Date){
+        let result = CoreDataModel.shared.createSchedule(title: title, desc: desc, date: date)
         self.schedules.append(result)
     }
     

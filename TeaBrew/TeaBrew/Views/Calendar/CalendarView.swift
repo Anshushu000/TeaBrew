@@ -9,15 +9,25 @@ import SwiftUI
 
 struct CalendarView: View {
     
-    @State public var date = Date()
+    @State public var selecDate = Date()
+    @ObservedObject var viewModel = CoredataViewModel()
     
     var body: some View {
         NavigationStack{
-            ScrollView{
                 VStack{
-                    DatePicker("Select Date:", selection: $date, displayedComponents: [.date])
+                    DatePicker("Select Date:", selection: $selecDate, displayedComponents: [.date])
+                    
+                    List(viewModel.schedules){
+                        schedule in
+                        Section {
+                            ScheduleView(schedule: schedule)
+                        }
+                        
+                    }
+                    .scrollContentBackground(.hidden)
+                    
                 }
-            }
+            
             .navigationTitle("Calendar")
             .padding()
             .toolbar {
@@ -27,7 +37,11 @@ struct CalendarView: View {
                     }
                 }
             }
+            .onAppear {
+                viewModel.getSchedule()
+            }
         }
+        
     }
 }
 

@@ -49,11 +49,11 @@ class CoreDataModel{
         }
     }
     
-    public func createSchedule(title:String, descriptions:String, date:Date) -> Schedule {
+    public func createSchedule(title:String, desc:String, date:Date) -> Schedule {
         let schedule = Schedule(context: viewContext)
         
         schedule.title = title
-        schedule.descriptions = descriptions
+        schedule.desc = desc
         schedule.date = date
         
         saveContext()

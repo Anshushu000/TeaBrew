@@ -26,7 +26,7 @@ struct NewScheduleView: View {
                     
                     HStack{
                         Text("Description:")
-                        TextField("Description", text: $title)
+                        TextField("Description", text: $desc)
                     }
                     
                     DatePicker("Date and time:", selection: $date)
@@ -37,7 +37,7 @@ struct NewScheduleView: View {
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Add") {
-                            viewModel.createSchedule(title: title, descriptions: desc, date: date)
+                            viewModel.createSchedule(title: title, desc: desc, date: date)
                             
                             dismiss()
                         }
