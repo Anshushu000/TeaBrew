@@ -8,49 +8,41 @@
 import SwiftUI
 
 struct CalendarView: View {
-    
-    @State public var selecDate = Date()
+
+    @State public var selectDate = Date()
     @ObservedObject var viewModel = CoredataViewModel()
     
     let hours = Calendar.current.hourOfDay
     
+     
+    
     var body: some View {
         NavigationStack{
             
-            VStack(alignment: .leading){
+            VStack{
                 
-                
-                DatePicker("Select Date:", selection: $selecDate, displayedComponents: [.date])
-                    .padding(.bottom)
-                HStack{
-                    Text("Today:")
-                        .bold()
-                    Text("\(Date.now.formatted(date: .long, time: .shortened))")
-                }
-                
-                ScrollView(showsIndicators:false){
-                    ForEach(hours, id: \.self){
-                        time in
-                        TimeLine(time:time)
+                VStack(alignment: .leading){
+                    DatePicker("Select Date:", selection: $selectDate, displayedComponents: [.date])
+                        .padding(.bottom)
+                    HStack{
+                        Text("Today:")
+                            .bold()
+                        Text("\(Date.now.formatted(date: .long, time: .shortened))")
                     }
-                    
-                    
-                    
-                    
-                    //                    List(viewModel.schedules){
-                    //                        schedule in
-                    //                        Section {
-                    //                            ScheduleView(schedule: schedule)
-                    //                        }
-                    //
-                    //                    }
-                    //                    .scrollContentBackground(.hidden)
-                    //
                 }
+                .padding(.horizontal)
+                
+                
+                    List(hours, id: \.self){
+                        time in
+                        TimeLine(time:time, selectdate: selectDate)
+                    }
+                    .scrollContentBackground(.hidden)
+                    .listStyle(.plain)
+
             }
             
             .navigationTitle("Calendar")
-            .padding()
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     NavigationLink(destination: NewScheduleView()){

@@ -14,6 +14,7 @@ struct NewScheduleView: View {
     @State var title: String = ""
     @State var desc: String = ""
     @State private var date = Date()
+    @State var color: String = ""
     
     var body: some View {
         NavigationStack{
@@ -31,13 +32,18 @@ struct NewScheduleView: View {
                     
                     DatePicker("Date and time:", selection: $date)
                     
+                    VStack{
+                        Text("Color:")
+                    }
+                    
+                    
                 }
                 .navigationTitle("New Schedule")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
                         Button("Add") {
-                            viewModel.createSchedule(title: title, desc: desc, date: date)
+                            viewModel.createSchedule(title: title, desc: desc, date: date, color: color)
                             
                             dismiss()
                         }
