@@ -19,7 +19,7 @@ class CoredataViewModel: ObservableObject{
         self.schedules.append(result)
     }
     
-    func deleteToDo(_ schedule: Schedule) {
+    func deleteSchedule(_ schedule: Schedule) {
         CoreDataModel.shared.deleteSchedule(schedule)
     }
     

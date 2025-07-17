@@ -8,13 +8,13 @@
 import SwiftUI
 
 struct CalendarView: View {
-
+    
     @State public var selectDate = Date()
     @ObservedObject var viewModel = CoredataViewModel()
     
     let hours = Calendar.current.hourOfDay
     
-     
+    
     
     var body: some View {
         NavigationStack{
@@ -33,14 +33,16 @@ struct CalendarView: View {
                 .padding(.horizontal)
                 
                 
-                    List(hours, id: \.self){
-                        time in
-                        TimeLine(time:time, selectdate: selectDate)
-                    }
-                    .scrollContentBackground(.hidden)
-                    .listStyle(.plain)
-
+                List(hours, id: \.self){
+                    time in
+                    TimeLine(time:time, selectdate: selectDate)
+                        .listRowBackground(Color.background)
+                }
+                .scrollContentBackground(.hidden)
+                .listStyle(.plain)
+                
             }
+            .background(Color.background)
             
             .navigationTitle("Calendar")
             .toolbar {

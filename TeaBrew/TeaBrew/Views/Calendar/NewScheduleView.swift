@@ -24,32 +24,47 @@ struct NewScheduleView: View {
                         Text("Title:")
                         TextField("Title", text: $title)
                     }
+                    .listRowBackground(Color.formcolor)
+                    .listRowSeparatorTint(Color.text2)
                     
                     HStack{
                         Text("Description:")
                         TextField("Description", text: $desc)
                     }
+                    .listRowBackground(Color.formcolor)
+                    .listRowSeparatorTint(Color.text2)
                     
                     DatePicker("Date and time:", selection: $date)
+                        .listRowBackground(Color.formcolor)
+                        .listRowSeparatorTint(Color.text2)
+
                     
                     VStack{
                         Text("Color:")
+                        
                     }
-                    
+                    .listRowBackground(Color.formcolor)
+
                     
                 }
-                .navigationTitle("New Schedule")
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button("Add") {
-                            viewModel.createSchedule(title: title, desc: desc, date: date, color: color)
-                            
-                            dismiss()
-                        }
+                .scrollContentBackground(.hidden)
+                
+                
+            }
+            .background(Color.background)
+            .navigationTitle("New Schedule")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Add") {
+                        viewModel.createSchedule(title: title, desc: desc, date: date, color: color)
+                        
+                        dismiss()
                     }
                 }
             }
+            
+            
         }
     }
 }

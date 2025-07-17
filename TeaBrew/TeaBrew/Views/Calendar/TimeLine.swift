@@ -24,10 +24,12 @@ struct TimeLine: View {
     var body: some View {
         HStack{
             Text("\(time.toString(format: "H"))h")
+                .foregroundStyle(.text2)
                 .padding()
             if filter.isEmpty{
                 Rectangle()
                     .frame(width: 280, height:2)
+                    .foregroundStyle(.text2)
             }else{
                 VStack{
                     ForEach(filter){
@@ -35,6 +37,7 @@ struct TimeLine: View {
                         Section{
                             ScheduleView(schedule: i)
                         }
+
                     }
                 }
                 
