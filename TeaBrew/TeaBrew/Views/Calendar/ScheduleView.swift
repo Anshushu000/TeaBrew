@@ -14,17 +14,30 @@ struct ScheduleView: View {
     
     var body: some View {
         Grid (alignment: .leading) {
-            Text(schedule.title ?? "No name found.")
-                .font(.title3)
-                .bold()
-                .padding(.top, 0.5)
-            Text(schedule.desc ?? "No description")
-                .font(.callout)
-                .padding(.bottom, 0.5)
-            Text(schedule.date?.formatted(date: .long, time: .shortened) ?? "No date")
-                .font(.callout)
-                .padding(.bottom)
+            HStack{
+                VStack(alignment: .leading){
+                    Text(schedule.title ?? "No Title")
+                        .font(.title3)
+                        .bold()
+                        .padding(.bottom, 0.5)
+                    Text(schedule.desc ?? "No description")
+                        .font(.callout)
+                        .padding(.top, 0.5)
+                }
+                Spacer()
+                Text("\(schedule.duration, specifier: "%.0f")min")
+                    .font(.callout)
+                    .padding(.bottom, 0.5)
+            }
+            .padding()
+            
     }
+        .background(
+            ZStack{
+                Rectangle()
+                    .fill(.leaf)
+            }
+        )
         .onAppear(){
             viewModel.getSchedule()
         }

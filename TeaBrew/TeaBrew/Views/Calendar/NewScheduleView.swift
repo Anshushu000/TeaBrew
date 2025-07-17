@@ -14,7 +14,12 @@ struct NewScheduleView: View {
     @State var title: String = ""
     @State var desc: String = ""
     @State private var date = Date()
-    @State var color: String = ""
+    @State var duration: Int16 = 0
+    @State var selectcolor: String = "tea1"
+    @State var isClicked: Bool = false
+    
+    let colors = ["tea1", "tea2", "tea3", "tea4", "tea5", "tea6"]
+    
     
     var body: some View {
         NavigationStack{
@@ -34,40 +39,68 @@ struct NewScheduleView: View {
                     .listRowBackground(Color.formcolor)
                     .listRowSeparatorTint(Color.text2)
                     
+                    
+                    
                     DatePicker("Date and time:", selection: $date)
                         .listRowBackground(Color.formcolor)
                         .listRowSeparatorTint(Color.text2)
-
                     
-                    VStack{
-                        Text("Color:")
-                        
+                    HStack{
+                        Text("Duration:")
+                        TextField("", value: $duration, format: .number)
+                        Text("min")
                     }
                     .listRowBackground(Color.formcolor)
-
+                    .listRowSeparatorTint(Color.text2)
+                    
+                    
+                    VStack(alignment: .leading){
+                        Text("Color:")
+                        HStack{
+                            ForEach(colors, id: \.self){
+                                color in
+                                ColorImageView(color: Color(color))
+                                    .onTapGesture{
+                                        guard !isClicked else{return}
+                                        $selectcolor = color
+                                        print(selectcolor)
+                                    }
+                                
+                                
+                            }
+                            
+                        }
+                        .listRowBackground(Color.formcolor)
+                        .listRowSeparatorTint(Color.text2)
+                        
+                    }
                     
                 }
-                .scrollContentBackground(.hidden)
+                .listRowBackground(Color.formcolor)
                 
                 
             }
-            .background(Color.background)
-            .navigationTitle("New Schedule")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Add") {
-                        viewModel.createSchedule(title: title, desc: desc, date: date, color: color)
-                        
-                        dismiss()
-                    }
-                }
-            }
+            .scrollContentBackground(.hidden)
             
             
         }
+        .background(Color.background)
+        .navigationTitle("New Schedule")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Add") {
+                    viewModel.createSchedule(title: title, desc: desc, date: date, color: selectcolor, duration: duration)
+                    
+                    dismiss()
+                }
+            }
+        }
+        
+        
     }
 }
+
 
 #Preview {
     NewScheduleView()
