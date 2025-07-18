@@ -25,7 +25,7 @@ struct ScheduleView: View {
                         .padding(.top, 0.5)
                 }
                 Spacer()
-                Text("\(schedule.duration, specifier: "%.0f")min")
+                Text("\(schedule.duration)min")
                     .font(.callout)
                     .padding(.bottom, 0.5)
             }

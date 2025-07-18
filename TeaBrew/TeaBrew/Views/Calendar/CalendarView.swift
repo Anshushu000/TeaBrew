@@ -18,6 +18,7 @@ struct CalendarView: View {
         NavigationStack{
             VStack{
                 VStack(alignment: .leading){
+                    //Select Day
                     DatePicker("Select Date:", selection: $selectDate, displayedComponents: [.date])
                         .padding(.bottom)
                     HStack{
