@@ -15,10 +15,9 @@ struct NewScheduleView: View {
     @State var desc: String = ""
     @State private var date = Date()
     @State var duration: Int16 = 0
-    @State var selectcolor: String = "tea1"
-    @State var isClicked: Bool = false
-    
-    let colors = ["tea1", "tea2", "tea3", "tea4", "tea5", "tea6"]
+    @State var selectcolor : String = "tea1"
+
+    @State var mycolor: MyColores = MyColores()
     
     
     var body: some View {
@@ -57,28 +56,36 @@ struct NewScheduleView: View {
                     VStack(alignment: .leading){
                         Text("Color:")
                         HStack{
-                            ForEach(colors, id: \.self){
-                                color in
-                                ColorImageView(color: Color(color))
+                            ForEach(mycolor.colors){
+                                i in
+                                Circle()
+                                    .foregroundStyle(Color(i.collor).opacity(0.5))
+                                    .frame(width: 45)
+                                    .overlay(
+                                        Circle()
+                                            .stroke(
+                                                i.isSelected ? Color.text1 : Color.clear,
+                                               lineWidth: 5)
+                                    )
+                                    .padding(2)
                                     .onTapGesture{
-                                        guard !isClicked else{return}
-                                        $selectcolor = color
+                                        print("clicked\(i.collor)")
+                                        selectcolor = i.collor
+                                        mycolor.chooseColor(color: selectcolor)
                                         print(selectcolor)
+                                        print("\(i.isSelected)")
                                     }
-                                
-                                
+                                    
                             }
-                            
                         }
-                        .listRowBackground(Color.formcolor)
-                        .listRowSeparatorTint(Color.text2)
                         
                     }
+                    .listRowBackground(Color.formcolor)
+                    .listRowSeparatorTint(Color.text2)
                     
                 }
                 .listRowBackground(Color.formcolor)
-                
-                
+
             }
             .scrollContentBackground(.hidden)
             

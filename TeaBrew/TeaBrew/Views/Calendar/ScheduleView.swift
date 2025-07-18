@@ -35,7 +35,7 @@ struct ScheduleView: View {
         .background(
             ZStack{
                 Rectangle()
-                    .fill(.leaf)
+                    .fill(Color(schedule.color ?? "leaf").opacity(0.5))
             }
         )
         .onAppear(){
