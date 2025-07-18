@@ -67,6 +67,18 @@ class CoreDataModel{
         return schedule
     }
     
+    //Update Schedule
+    public func updateSchedule(schedule:Schedule, title:String, desc:String, date:Date, color: String, duration: Int16){
+        
+        schedule.title = title
+        schedule.desc = desc
+        schedule.date = date
+        schedule.color = color
+        schedule.duration = duration
+        
+        saveContext()
+    }
+    
     
     // Delete schedule
     public func deleteSchedule(_ schedule: Schedule){

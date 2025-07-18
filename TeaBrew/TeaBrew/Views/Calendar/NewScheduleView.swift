@@ -12,12 +12,12 @@ struct NewScheduleView: View {
     @Environment(\.dismiss) var dismiss
     @ObservedObject var viewModel = CoredataViewModel()
     
-    //Atributes of schedule
+    // Atributes of schedule
     @State var title: String = ""
     @State var desc: String = ""
     @State private var date = Date()
     @State var duration: Int16 = 0
-    @State var selectcolor : String = "tea1" /// using string to save coredata
+    @State var selectcolor : String = "tea1" // using string to save coredata
 
     @State var mycolor: MyColores = MyColores()
     

@@ -11,25 +11,46 @@ import SwiftUI
 struct ScheduleView: View {
     @ObservedObject public var schedule: Schedule
     @ObservedObject var viewModel = CoredataViewModel()
+    @State private var showingEditSheet: Bool = false
     
     var body: some View {
         Grid (alignment: .leading) {
-            HStack{
-                VStack(alignment: .leading){
+            VStack{
+                HStack{
                     Text(schedule.title ?? "No Title")
                         .font(.title3)
                         .bold()
                         .padding(.bottom, 0.5)
+                    Spacer()
+                    
+                    Image(systemName: "slider.horizontal.3")
+                        .foregroundColor(.accent)
+                        .onTapGesture {
+                            showingEditSheet.toggle()
+                            
+                        }
+                }
+                
+                HStack(){
                     Text(schedule.desc ?? "No description")
                         .font(.callout)
-                        .padding(.top, 0.5)
+                        .padding(.trailing)
+                    
+                    Spacer()
+                    
+                    Text("\(schedule.duration)min")
+                        .font(.callout)
+                        .padding(.leading)
                 }
-                Spacer()
-                Text("\(schedule.duration)min")
-                    .font(.callout)
-                    .padding(.bottom, 0.5)
+                
+                
             }
             .padding()
+            .sheet(isPresented: $showingEditSheet, onDismiss: {
+                viewModel.getSchedule()
+            }) {
+                EditScheduleView(schedule:schedule)
+            }
             
     }
         .background(

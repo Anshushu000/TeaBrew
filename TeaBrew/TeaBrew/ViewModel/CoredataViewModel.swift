@@ -21,8 +21,14 @@ class CoredataViewModel: ObservableObject{
         self.schedules.append(result)
     }
     
+    func updateSchedule(schedule: Schedule, title: String, desc: String, date: Date, color: String, duration: Int16){
+        _ = CoreDataModel.shared.updateSchedule(schedule: schedule, title: title, desc: desc, date: date, color:color, duration: duration)
+        
+    }
+    
     func deleteSchedule(_ schedule: Schedule) {
         CoreDataModel.shared.deleteSchedule(schedule)
     }
+    
     
 }
