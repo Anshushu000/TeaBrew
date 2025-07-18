@@ -7,15 +7,17 @@
 
 import SwiftUI
 
+//MARK: - Created New Schedule
 struct NewScheduleView: View {
     @Environment(\.dismiss) var dismiss
     @ObservedObject var viewModel = CoredataViewModel()
     
+    //Atributes of schedule
     @State var title: String = ""
     @State var desc: String = ""
     @State private var date = Date()
     @State var duration: Int16 = 0
-    @State var selectcolor : String = "tea1"
+    @State var selectcolor : String = "tea1" /// using string to save coredata
 
     @State var mycolor: MyColores = MyColores()
     
@@ -23,6 +25,7 @@ struct NewScheduleView: View {
     var body: some View {
         NavigationStack{
             VStack{
+                //Get input
                 Form{
                     HStack{
                         Text("Title:")
@@ -38,8 +41,6 @@ struct NewScheduleView: View {
                     .listRowBackground(Color.formcolor)
                     .listRowSeparatorTint(Color.text2)
                     
-                    
-                    
                     DatePicker("Date and time:", selection: $date)
                         .listRowBackground(Color.formcolor)
                         .listRowSeparatorTint(Color.text2)
@@ -52,7 +53,6 @@ struct NewScheduleView: View {
                     .listRowBackground(Color.formcolor)
                     .listRowSeparatorTint(Color.text2)
                     
-                    
                     VStack(alignment: .leading){
                         Text("Color:")
                         HStack{
@@ -61,6 +61,7 @@ struct NewScheduleView: View {
                                 Circle()
                                     .foregroundStyle(Color(i.collor).opacity(0.5))
                                     .frame(width: 45)
+                                ///Display selected color
                                     .overlay(
                                         Circle()
                                             .stroke(
@@ -69,33 +70,26 @@ struct NewScheduleView: View {
                                     )
                                     .padding(2)
                                     .onTapGesture{
-                                        print("clicked\(i.collor)")
                                         selectcolor = i.collor
                                         mycolor.chooseColor(color: selectcolor)
-                                        print(selectcolor)
-                                        print("\(i.isSelected)")
                                     }
-                                    
                             }
                         }
-                        
                     }
                     .listRowBackground(Color.formcolor)
                     .listRowSeparatorTint(Color.text2)
                     
                 }
                 .listRowBackground(Color.formcolor)
-
             }
             .scrollContentBackground(.hidden)
-            
-            
         }
         .background(Color.background)
         .navigationTitle("New Schedule")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
+                //Save atributes of schedule
                 Button("Add") {
                     viewModel.createSchedule(title: title, desc: desc, date: date, color: selectcolor, duration: duration)
                     
@@ -103,8 +97,6 @@ struct NewScheduleView: View {
                 }
             }
         }
-        
-        
     }
 }
 

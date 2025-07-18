@@ -7,9 +7,11 @@
 
 import Foundation
 
+//MARK: - View Model
 class CoredataViewModel: ObservableObject{
     @Published var schedules: [Schedule] = []
     
+    // Schedule View Model
     func getSchedule(){
         schedules = CoreDataModel.shared.fetchAllSchedule()
     }

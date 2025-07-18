@@ -7,7 +7,10 @@
 
 import Foundation
 
+
+//MARK: - Extension Date
 extension Date{
+    /// Transform Date to String, convert to the form you want
     func toString(format: String) -> String{
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = format
@@ -16,10 +19,11 @@ extension Date{
 }
 
 
-
+//MARK: - Extension Calendar
 extension Calendar{
+    ///List the hour of a day
     var hourOfDay:[Date]{
-        let startTime = self.startOfDay(for: Date())
+        let startTime = self.startOfDay(for: Date()) //Returns the first moment of a given Date
         var hours: [Date] = []
         for i in 0..<24{
             if let date = Calendar.current.date(byAdding: .hour, value: i, to: startTime){

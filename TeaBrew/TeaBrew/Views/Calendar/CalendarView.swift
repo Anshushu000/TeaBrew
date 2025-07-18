@@ -7,20 +7,16 @@
 
 import SwiftUI
 
+//MARK: - Calendar View
 struct CalendarView: View {
-    
     @State public var selectDate = Date()
     @ObservedObject var viewModel = CoredataViewModel()
     
-    let hours = Calendar.current.hourOfDay
-    
-    
-    
+    let hours = Calendar.current.hourOfDay // hour list
+
     var body: some View {
         NavigationStack{
-            
             VStack{
-                
                 VStack(alignment: .leading){
                     DatePicker("Select Date:", selection: $selectDate, displayedComponents: [.date])
                         .padding(.bottom)
@@ -32,7 +28,7 @@ struct CalendarView: View {
                 }
                 .padding(.horizontal)
                 
-                
+                //List hour of day with schedule component
                 List(hours, id: \.self){
                     time in
                     TimeLine(time:time, selectdate: selectDate)
@@ -40,13 +36,12 @@ struct CalendarView: View {
                 }
                 .scrollContentBackground(.hidden)
                 .listStyle(.plain)
-                
             }
             .background(Color.background)
-            
             .navigationTitle("Calendar")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
+                    //Add New Schedule
                     NavigationLink(destination: NewScheduleView()){
                         Image(systemName: "plus")
                     }

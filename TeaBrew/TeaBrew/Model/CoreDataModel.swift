@@ -8,6 +8,8 @@
 import CoreData
 import Foundation
 
+
+// MARK: - Model
 class CoreDataModel{
     public static let shared = CoreDataModel()
     
@@ -27,6 +29,7 @@ class CoreDataModel{
         }
     }
     
+    //Save the changed context
     public func saveContext(){
         if viewContext.hasChanges{
             do{
@@ -37,6 +40,7 @@ class CoreDataModel{
         }
     }
     
+    //Search Schedule
     public func fetchAllSchedule() -> [Schedule]{
         let fetchRequest: NSFetchRequest<Schedule> = Schedule.fetchRequest()
         
@@ -49,6 +53,7 @@ class CoreDataModel{
         }
     }
     
+    //Create and save schedule
     public func createSchedule(title:String, desc:String, date:Date, color: String, duration: Int16) -> Schedule {
         let schedule = Schedule(context: viewContext)
         
@@ -62,6 +67,8 @@ class CoreDataModel{
         return schedule
     }
     
+    
+    // Delete schedule
     public func deleteSchedule(_ schedule: Schedule){
         viewContext.delete(schedule)
         saveContext()

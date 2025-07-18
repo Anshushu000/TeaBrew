@@ -7,8 +7,8 @@
 
 import SwiftUI
 
+//MARK: - Created Schedule Componente and Display
 struct ScheduleView: View {
-    
     @ObservedObject public var schedule: Schedule
     @ObservedObject var viewModel = CoredataViewModel()
     

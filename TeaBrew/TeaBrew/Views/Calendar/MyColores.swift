@@ -7,12 +7,15 @@
 
 import SwiftUI
 
+//MARK: Task Color
 struct MyColor: Identifiable {
     var id: UUID = UUID()
     var collor: String
     var isSelected: Bool = false
 }
 
+//MARK: - List Color
+///The @Observable Macro will observe any properties inside the MyColor instance and trigger necessary SwiftUI redraws if the state changes.
 @Observable
 class MyColores{
     var colors: [MyColor] =
@@ -24,6 +27,7 @@ class MyColores{
      MyColor(collor: "tea6")
     ]
     
+    //Compare selected color to convert isSelected(true/false)
     func chooseColor(color:String){
         for  i in colors.indices {
             if colors[i].collor == color{
@@ -36,30 +40,3 @@ class MyColores{
     }
 }
 
-
-
-struct ColorImageView: View {
-    var color : String
-
-    
-    
-    var body: some View {
-//        Circle()
-//            .foregroundStyle(Color(color))
-//            .frame(width: 50)
-//            .overlay(
-//                Circle()
-//                    .stroke(.accent, lineWidth: 5)
-//            )
-//            .onTapGesture {
-//                
-//            }
-
-            
-       
-    }
-}
-
-#Preview {
-    ColorImageView(color: "tea1")
-}
