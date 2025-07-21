@@ -90,6 +90,18 @@ struct EditScheduleView: View {
                     
                 }
                 .scrollContentBackground(.hidden)
+                
+                Text("Delete")
+                    .background(
+                        RoundedRectangle(cornerRadius: 10)
+                            .frame(width: 200, height: 50)
+                            .foregroundStyle(.red)
+                    )
+                    .onTapGesture {
+                        viewModel.deleteSchedule(schedule)
+                        dismiss()
+                    }
+                Spacer()
             }
             .background(Color.background)
             .navigationTitle("Edit")

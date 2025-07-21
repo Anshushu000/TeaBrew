@@ -15,6 +15,7 @@ struct EditTimerView: View {
     @Binding var selectedRestTime: Double
     
     
+    
     var body: some View {
         NavigationStack{
             VStack(alignment: .leading){
@@ -47,7 +48,13 @@ struct EditTimerView: View {
                 ),
                        in: 0...3600,
                        step: 15)
+                .onAppear {
+                        let thumbImage = UIImage(systemName: "leaf.fill")
+                    UISlider.appearance().setThumbImage(thumbImage, for: .normal)
+                        
+                    }
                     .padding()
+                    
                 
                 Spacer()
             }
