@@ -24,14 +24,14 @@ struct TimeLine: View {
     
     var body: some View {
         HStack{
-            Text("\(time.toString(format: "H"))h")
+            Text("\(time.toString(format: "HH")):00")
                 .foregroundStyle(.text2)
                 .padding()
             
             //If it is empty sfter filtering, display the line, if not, list schedule component
             if filter.isEmpty{
                 Rectangle()
-                    .frame(width: 280, height:2)
+                    .frame(width: 270, height:2)
                     .foregroundStyle(.text2)
             }else{
                 VStack{

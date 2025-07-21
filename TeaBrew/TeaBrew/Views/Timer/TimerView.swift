@@ -8,22 +8,63 @@
 import SwiftUI
 
 struct TimerView: View {
+    
+    @State var studyTime: Double = 1200
+    @State var restTime: Double = 300
+    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    @State var isStart = false
+    @State private var showingEditTimeSheet: Bool = false
+    
     var body: some View {
         NavigationStack{
             
             VStack{
+                Image("timerTea")
                 
-            }
-            .background(Color.background)
-            
-            .navigationTitle("Timer")
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    NavigationLink(destination: EditTimerView()){
-                        Image(systemName: "slider.horizontal.3")
-                    }
+                HStack{
+                    Text(timeString(from: Int(studyTime)))
+                        .font(.largeTitle)
+                        .onReceive(timer) { time in
+                            if isStart{
+                                if studyTime > 0 {
+                                    studyTime -= 1
+                                }
+                            }
+                        }
+                        .padding(.leading)
+                    Image(systemName: "pencil")
+                        .font(.largeTitle)
                 }
+                .onTapGesture {
+                    showingEditTimeSheet.toggle()
+                    
+                }
+                .padding()
+                
+                Button(action: {
+                    isStart.toggle()
+                }, label: {
+                    ZStack{
+                        RoundedRectangle(cornerRadius: 10)
+                            .frame(width: 150, height: 50)
+                            .foregroundStyle(.text1)
+                        if isStart{
+                            Text("stop")
+                                .foregroundStyle(.white)
+                        }else{
+                            Text("Start")
+                                .foregroundStyle(.white)
+                        }
+                    }
+                })
             }
+            .navigationTitle("Timer")
+            .frame(width: UIScreen.main.bounds.width, height: UIScreen.main.bounds.height)
+            .background(Color.background)
+            .sheet(isPresented: $showingEditTimeSheet){
+                EditTimerView(selectedStudyTime: $studyTime, selectedRestTime: $restTime)
+            }
+            
         }
     }
 }

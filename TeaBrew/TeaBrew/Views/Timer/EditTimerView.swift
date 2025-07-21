@@ -8,18 +8,75 @@
 import SwiftUI
 
 struct EditTimerView: View {
+    @State var studyTime: Double = 1200
+    @State var restTime: Double = 300
+    @Environment(\.dismiss) var dismiss
+    @Binding var selectedStudyTime: Double
+    @Binding var selectedRestTime: Double
+    
+    
     var body: some View {
         NavigationStack{
-            VStack{
+            VStack(alignment: .leading){
+                HStack{
+                    Text("Study Time:")
+                        .font(.largeTitle)
+                    Text(timeString(from: Int(studyTime)))
+                        .font(.title)
+                }
+                
+                Slider(value: Binding(
+                    get: { studyTime },
+                    set: { studyTime = $0 }
+                ),
+                       in: 0...3600,
+                       step: 15)
+                    .padding()
+                
+                
+                HStack{
+                    Text("Rest Time:")
+                        .font(.largeTitle)
+                    Text(timeString(from: Int(restTime)))
+                        .font(.title)
+                }
+                
+                Slider(value: Binding(
+                    get: { restTime },
+                    set: { restTime = $0 }
+                ),
+                       in: 0...3600,
+                       step: 15)
+                    .padding()
+                
+                Spacer()
+            }
+            .padding()
+            .background(Color.background)
+            .navigationTitle("Time")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar{
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button("Cancel") {
+                        dismiss()
+                    }
+                    .foregroundColor(.red)
+                }
+                
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button("Done") {
+                        selectedStudyTime = studyTime
+                        selectedRestTime = restTime
+                        dismiss()
+                    }
+                    .foregroundColor(.accentColor)
+                }
                 
             }
-            .background(Color.background)
-            .navigationTitle("New Schedule")
-            .navigationBarTitleDisplayMode(.inline)
         }
     }
 }
 
 #Preview {
-    EditTimerView()
+    EditTimerView(selectedStudyTime: .constant(1200), selectedRestTime: .constant(300))
 }

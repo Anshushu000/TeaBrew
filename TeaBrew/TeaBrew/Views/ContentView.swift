@@ -9,9 +9,20 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-//        TabView{
+        TabView{
+            TimerView()
+                .tabItem{
+                    Label("Timer", systemImage: "leaf.fill")
+                }
+                .toolbarBackground(.text1, for: .tabBar)
             CalendarView()
-//        }
+                .tabItem{
+                    Label("Calendar", systemImage: "laurel.trailing")
+                }
+                .toolbarBackground(.text1, for: .tabBar)
+        }
+        
+        
 
     }
 }

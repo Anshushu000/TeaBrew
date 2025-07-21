@@ -30,7 +30,6 @@ struct EditScheduleView: View {
         self.selectcolor = schedule.color ?? "tea1"
     }
     
-    
     @State var mycolor: MyColores = MyColores()
     
     var body: some View {
