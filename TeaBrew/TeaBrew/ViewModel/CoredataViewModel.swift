@@ -10,6 +10,7 @@ import Foundation
 //MARK: - View Model
 class CoredataViewModel: ObservableObject{
     @Published var schedules: [Schedule] = []
+    @Published var pomodoro: [Pomodoro] = []
     
     // Schedule View Model
     func getSchedule(){
@@ -30,5 +31,14 @@ class CoredataViewModel: ObservableObject{
         CoreDataModel.shared.deleteSchedule(schedule)
     }
     
+    //Pomodoro View Model
+    func getPomodoro(){
+        pomodoro = CoreDataModel.shared.fetchAllPomodoro()
+    }
+    
+    func createSchedule(time: Double, timeDate: Date){
+        let result = CoreDataModel.shared.createPomodoro(time: time, timeDate: timeDate, isDone: false)
+        self.pomodoro.append(result)
+    }
     
 }

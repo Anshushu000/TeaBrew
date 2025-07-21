@@ -9,15 +9,16 @@ import SwiftUI
 
 struct TimerView: View {
     
+    @State var selectedStudyTime: Double = 1200
     @State var studyTime: Double = 1200
     @State var restTime: Double = 300
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     @State var isStart = false
     @State private var showingEditTimeSheet: Bool = false
     
+    
     var body: some View {
         NavigationStack{
-            
             VStack{
                 Image("timerTea")
                 
@@ -30,6 +31,9 @@ struct TimerView: View {
                                     studyTime -= 1
                                 }
                             }
+                            else {
+                                studyTime = selectedStudyTime
+                            }
                         }
                         .padding(.leading)
                     Image(systemName: "pencil")
@@ -37,32 +41,44 @@ struct TimerView: View {
                 }
                 .onTapGesture {
                     showingEditTimeSheet.toggle()
-                    
                 }
                 .padding()
                 
                 Button(action: {
-                    isStart.toggle()
-                }, label: {
-                    ZStack{
-                        RoundedRectangle(cornerRadius: 10)
-                            .frame(width: 150, height: 50)
-                            .foregroundStyle(.text1)
-                        if isStart{
-                            Text("stop")
-                                .foregroundStyle(.white)
-                        }else{
-                            Text("Start")
-                                .foregroundStyle(.white)
-                        }
+                    if isStart{
+                        isStart.toggle()
+                        studyTime = selectedStudyTime
+                    }else{
+                        isStart.toggle()
                     }
+                    
+                }, label: {
+                    if isStart{
+                        Text("Cancel")
+                            .foregroundStyle(.white)
+                            .background(
+                                RoundedRectangle(cornerRadius: 10)
+                                    .frame(width: 150, height: 50)
+                                    .foregroundStyle(.tea1)
+                            )
+                    }else{
+                        Text("Start")
+                            .foregroundStyle(.white)
+                            .background(
+                                RoundedRectangle(cornerRadius: 10)
+                                    .frame(width: 150, height: 50)
+                                    .foregroundStyle(.text1)
+                            )
+                    }
+                    
                 })
+                
             }
             .navigationTitle("Timer")
             .frame(width: UIScreen.main.bounds.width, height: UIScreen.main.bounds.height)
             .background(Color.background)
             .sheet(isPresented: $showingEditTimeSheet){
-                EditTimerView(selectedStudyTime: $studyTime, selectedRestTime: $restTime)
+                EditTimerView(selectedStudyTime: $selectedStudyTime, selectedRestTime: $restTime)
             }
             
         }

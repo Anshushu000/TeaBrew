@@ -87,6 +87,27 @@ class CoreDataModel{
     }
     
     
+    public func createPomodoro(time: Double, timeDate: Date, isDone: Bool) -> Pomodoro{
+        let pomodoro = Pomodoro(context: viewContext)
+        
+        pomodoro.time = time
+        pomodoro.timeDate = timeDate
+        pomodoro.isDone = isDone
+        
+        saveContext()
+        return pomodoro
+    }
     
+    public func fetchAllPomodoro() -> [Pomodoro]{
+        let fetchRequest: NSFetchRequest<Pomodoro> = Pomodoro.fetchRequest()
+        
+        do {
+            let result = try viewContext.fetch(fetchRequest)
+            return result
+        } catch {
+            print("Error fetching ToDos: \(error.localizedDescription)")
+            return []
+        }
+    }
     
 }

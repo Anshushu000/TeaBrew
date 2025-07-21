@@ -95,7 +95,7 @@ struct EditScheduleView: View {
                     .background(
                         RoundedRectangle(cornerRadius: 10)
                             .frame(width: 200, height: 50)
-                            .foregroundStyle(.red)
+                            .foregroundStyle(.tea1)
                     )
                     .onTapGesture {
                         viewModel.deleteSchedule(schedule)
