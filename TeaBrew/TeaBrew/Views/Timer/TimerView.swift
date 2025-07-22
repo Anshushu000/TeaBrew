@@ -9,12 +9,16 @@ import SwiftUI
 
 struct TimerView: View {
     
-    @State var selectedStudyTime: Double = 1200
-    @State var studyTime: Double = 1200
+    @ObservedObject var viewModel = CoredataViewModel()
+    
+    @State var selectedStudyTime: Double = 60
+    
+    @State var studyTime: Double = 60
     @State var restTime: Double = 300
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     @State var isStart = false
     @State private var showingEditTimeSheet: Bool = false
+    
     
     
     var body: some View {
@@ -29,6 +33,10 @@ struct TimerView: View {
                             if isStart{
                                 if studyTime > 0 {
                                     studyTime -= 1
+                                }else{
+                                    viewModel.createPomodoro(time: selectedStudyTime, timeDate: Date.now, isDone: true)
+                                    isStart.toggle()
+                                    studyTime = selectedStudyTime
                                 }
                             }
                             else {
@@ -36,6 +44,7 @@ struct TimerView: View {
                             }
                         }
                         .padding(.leading)
+                    
                     Image(systemName: "pencil")
                         .font(.largeTitle)
                 }
@@ -48,28 +57,21 @@ struct TimerView: View {
                     if isStart{
                         isStart.toggle()
                         studyTime = selectedStudyTime
+                        
+                        viewModel.createPomodoro(time: selectedStudyTime, timeDate: Date.now, isDone: false)
+                        
                     }else{
                         isStart.toggle()
+                        
                     }
-                    
                 }, label: {
-                    if isStart{
-                        Text("Cancel")
-                            .foregroundStyle(.white)
-                            .background(
-                                RoundedRectangle(cornerRadius: 10)
-                                    .frame(width: 150, height: 50)
-                                    .foregroundStyle(.tea1)
-                            )
-                    }else{
-                        Text("Start")
-                            .foregroundStyle(.white)
-                            .background(
-                                RoundedRectangle(cornerRadius: 10)
-                                    .frame(width: 150, height: 50)
-                                    .foregroundStyle(.text1)
-                            )
-                    }
+                    Text( isStart ? "Cancel" : "Start")
+                        .foregroundStyle(.white)
+                        .background(
+                            RoundedRectangle(cornerRadius: 10)
+                                .frame(width: 150, height: 50)
+                                .foregroundStyle( isStart ? .tea1 : .text1)
+                        )
                     
                 })
                 

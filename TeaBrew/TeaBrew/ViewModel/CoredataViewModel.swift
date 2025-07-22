@@ -36,8 +36,8 @@ class CoredataViewModel: ObservableObject{
         pomodoro = CoreDataModel.shared.fetchAllPomodoro()
     }
     
-    func createSchedule(time: Double, timeDate: Date){
-        let result = CoreDataModel.shared.createPomodoro(time: time, timeDate: timeDate, isDone: false)
+    func createPomodoro(time: Double, timeDate: Date, isDone: Bool){
+        let result = CoreDataModel.shared.createPomodoro(time: time, timeDate: timeDate, isDone: isDone)
         self.pomodoro.append(result)
     }
     

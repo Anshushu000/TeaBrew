@@ -41,3 +41,8 @@ func timeString(from seconds: Int) -> String{
     return String(format: "%02d:%02d", minutes, seconds)
 }
 
+func minuteString(from seconds: Int) -> String{
+    let minutes = seconds / 60
+    return String(format: "%02dmin", minutes)
+}
+

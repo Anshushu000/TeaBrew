@@ -20,6 +20,12 @@ struct ContentView: View {
                     Label("Calendar", systemImage: "laurel.trailing")
                 }
                 .toolbarBackground(.text1, for: .tabBar)
+            
+            TimerLineView()
+                .tabItem{
+                    Label("Achievement", systemImage: "tree.fill")
+                }
+                .toolbarBackground(.text1, for: .tabBar)
         }
         
         

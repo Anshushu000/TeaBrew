@@ -22,7 +22,7 @@ struct EditTimerView: View {
                 HStack{
                     Text("Study Time:")
                         .font(.largeTitle)
-                    Text(timeString(from: Int(studyTime)))
+                    Text(minuteString(from: Int(studyTime)))
                         .font(.title)
                 }
                 
@@ -30,8 +30,8 @@ struct EditTimerView: View {
                     get: { studyTime },
                     set: { studyTime = $0 }
                 ),
-                       in: 0...3600,
-                       step: 15)
+                       in: 0...7200,
+                       step: 300)
                     .padding()
                 
                 
