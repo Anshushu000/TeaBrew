@@ -21,10 +21,15 @@ struct CalendarView: View {
                     //Select Day
                     DatePicker("Select Date:", selection: $selectDate, displayedComponents: [.date])
                         .padding(.bottom)
+                        .foregroundStyle(.text2)
+
                     HStack{
                         Text("Today:")
                             .bold()
+                            .foregroundStyle(.text2)
                         Text("\(Date.now.formatted(date: .long, time: .shortened))")
+                            .foregroundStyle(.text2)
+
                     }
                 }
                 .padding(.horizontal)

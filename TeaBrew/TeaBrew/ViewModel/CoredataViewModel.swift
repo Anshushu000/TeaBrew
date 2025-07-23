@@ -11,6 +11,7 @@ import Foundation
 class CoredataViewModel: ObservableObject{
     @Published var schedules: [Schedule] = []
     @Published var pomodoro: [Pomodoro] = []
+    @Published var coins: [Coins] = []
     
     // Schedule View Model
     func getSchedule(){
@@ -39,6 +40,21 @@ class CoredataViewModel: ObservableObject{
     func createPomodoro(time: Double, timeDate: Date, isDone: Bool){
         let result = CoreDataModel.shared.createPomodoro(time: time, timeDate: timeDate, isDone: isDone)
         self.pomodoro.append(result)
+    }
+    
+    
+    //Coins View Model
+    func getCoins(){
+        coins = CoreDataModel.shared.fetchAllCoins()
+    }
+    
+    func createCoins(coinsValue: Int16){
+        let result = CoreDataModel.shared.createCoins(coinsValue: coinsValue)
+        self.coins.append(result)
+    }
+    
+    func updateCoins(coins:Coins, coinsValue: Int16){
+        _ = CoreDataModel.shared.updateCoins(coins: coins, coinsValue: coinsValue)
     }
     
 }

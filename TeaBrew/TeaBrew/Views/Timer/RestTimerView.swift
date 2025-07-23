@@ -1,0 +1,104 @@
+//
+//  RestTimerView.swift
+//  TeaBrew
+//
+//  Created by anshu Li on 22/07/25.
+//
+
+import SwiftUI
+
+struct RestTimerView: View {
+    
+    @State var selectedStudyTime: Double = 30
+    @State var studyTime: Double = 30
+    @State var selectedRestTime: Double = 10
+    @State var restTime: Double = 10
+    
+    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    @State var isStart = false
+    @State private var showingEditTimeSheet: Bool = false
+    
+    var body: some View {
+        VStack{
+            Image("timerTea")
+            
+            HStack{
+                Text(timeString(from: Int(restTime)))
+                    .foregroundStyle(.text2)
+
+                    .font(.largeTitle)
+                    .onReceive(timer) { time in
+                        if isStart{
+                            if restTime > 0 {
+                                restTime -= 1
+                            }else{
+                                isStart.toggle()
+                                restTime = selectedRestTime
+                            }
+                        }
+                        else {
+                            restTime = selectedRestTime
+                        }
+                    }
+                    .padding(.leading)
+                
+                Image(systemName: "pencil")
+                    .foregroundStyle(.text2)
+
+                    .font(.largeTitle)
+            }
+            .onTapGesture {
+                showingEditTimeSheet.toggle()
+            }
+            .padding()
+            
+            Button(action: {
+                if isStart{
+                    isStart.toggle()
+                    restTime = selectedRestTime
+                }else{
+                    isStart.toggle()
+                    
+                    let content = UNMutableNotificationContent()
+                    content.title = "Break Time Ended!"
+                    content.subtitle = "It's time to study"
+                    content.sound = UNNotificationSound.default
+                    
+                    let trigger = UNTimeIntervalNotificationTrigger(timeInterval: selectedRestTime, repeats: false)
+                    
+                    let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
+                    
+                    UNUserNotificationCenter.current().add(request)
+                }
+            }, label: {
+                Text( isStart ? "Cancel" : "Start")
+                    .foregroundStyle(.white)
+                    .background(
+                        RoundedRectangle(cornerRadius: 10)
+                            .frame(width: 150, height: 50)
+                            .foregroundStyle( isStart ? .tea1 : .text1)
+                    )
+            })
+            
+        }
+        .sheet(isPresented: $showingEditTimeSheet){
+            EditTimerView(selectedStudyTime: $selectedStudyTime, selectedRestTime: $selectedRestTime)
+        }
+        .onAppear(){
+            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]){
+                sucess, error in
+                if sucess{
+                    print("Permission approved")
+                }else if let error = error {
+                    print(error.localizedDescription)
+                }
+            }
+        }
+        
+    }
+}
+
+
+#Preview {
+    RestTimerView()
+}

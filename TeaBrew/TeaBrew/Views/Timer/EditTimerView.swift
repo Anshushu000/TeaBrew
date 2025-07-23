@@ -38,7 +38,7 @@ struct EditTimerView: View {
                 HStack{
                     Text("Rest Time:")
                         .font(.largeTitle)
-                    Text(timeString(from: Int(restTime)))
+                    Text(minuteString(from: Int(restTime)))
                         .font(.title)
                 }
                 
@@ -46,8 +46,8 @@ struct EditTimerView: View {
                     get: { restTime },
                     set: { restTime = $0 }
                 ),
-                       in: 0...3600,
-                       step: 15)
+                       in: 0...7200,
+                       step: 300)
                 .onAppear {
                         let thumbImage = UIImage(systemName: "leaf.fill")
                     UISlider.appearance().setThumbImage(thumbImage, for: .normal)

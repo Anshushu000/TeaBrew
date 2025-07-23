@@ -28,8 +28,12 @@ struct TimeLineComponent: View {
                     Text((pomodoro.timeDate?.formatted(date: .long, time: .omitted))!)
                         .font(.title)
                         .padding(.bottom, 0.5)
+                        .foregroundStyle(.text2)
+
                     Text(minuteString(from: Int(pomodoro.time)))
                         .padding(.top, 0.5)
+                        .foregroundStyle(.text2)
+
                     
                 }
                 .padding(.trailing, 40)
@@ -37,8 +41,12 @@ struct TimeLineComponent: View {
                 VStack{
                     Image(systemName: pomodoro.isDone ? "cup.and.heat.waves" : "leaf")
                         .font(.largeTitle)
+                        .foregroundStyle(.text2)
+
                     Text( pomodoro.isDone ? "Success" : "Failure")
                         .font(.title2)
+                        .foregroundStyle(.text2)
+
                     
                     
                 }

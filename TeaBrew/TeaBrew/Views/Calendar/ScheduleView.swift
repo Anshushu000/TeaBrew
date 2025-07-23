@@ -20,28 +20,33 @@ struct ScheduleView: View {
                     Text(schedule.title ?? "No Title")
                         .font(.title3)
                         .bold()
+                        .foregroundStyle(.text2)
                         .padding(.bottom, 0.5)
                     Spacer()
                     
                     Image(systemName: "slider.horizontal.3")
-                        .foregroundColor(.accent)
+                        .foregroundColor(.text2)
                         .onTapGesture {
                             showingEditSheet.toggle()
                             
                         }
                 }
+                Divider()
                 
                 HStack(){
                     Text(schedule.desc ?? "No description")
+                        .foregroundStyle(.text2)
                         .font(.callout)
                         .padding(.trailing)
                     
                     Spacer()
                     
                     Text("\(schedule.duration)min")
-                        .font(.callout)
+                        .foregroundStyle(.text2)
+                        .font(.title3)
                         .padding(.leading)
                 }
+                .padding(.vertical)
                 
                 
             }

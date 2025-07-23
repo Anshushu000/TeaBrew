@@ -87,6 +87,7 @@ class CoreDataModel{
     }
     
     
+    //Pomodoro Model
     public func createPomodoro(time: Double, timeDate: Date, isDone: Bool) -> Pomodoro{
         let pomodoro = Pomodoro(context: viewContext)
         
@@ -108,6 +109,36 @@ class CoreDataModel{
             print("Error fetching ToDos: \(error.localizedDescription)")
             return []
         }
+    }
+    
+    
+    //Coins Model
+    
+    public func createCoins(coinsValue: Int16) -> Coins{
+        let coins = Coins(context: viewContext)
+        
+        coins.coinsValue = coinsValue
+        saveContext()
+        return coins
+    }
+    
+    
+    public func fetchAllCoins() -> [Coins]{
+        let fetchRequest: NSFetchRequest<Coins> = Coins.fetchRequest()
+        
+        do {
+            let result = try viewContext.fetch(fetchRequest)
+            return result
+        } catch {
+            print("Error fetching ToDos: \(error.localizedDescription)")
+            return []
+        }
+    }
+    
+    public func updateCoins(coins: Coins, coinsValue: Int16){
+        
+        coins.coinsValue = coinsValue
+        saveContext()
     }
     
 }

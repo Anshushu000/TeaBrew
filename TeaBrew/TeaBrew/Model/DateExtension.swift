@@ -46,3 +46,24 @@ func minuteString(from seconds: Int) -> String{
     return String(format: "%02dmin", minutes)
 }
 
+
+func fetchStartTime() -> Date? {
+    UserDefaults.standard.object(forKey: "startTime") as? Date
+}
+
+func saveEndTime(timeInSeconds: Double) {
+    let endTime = Date.now.addingTimeInterval(timeInSeconds)
+//    if let startTime = startTime {
+        UserDefaults.standard.set(endTime, forKey: "endTime")
+//    } else {
+//        UserDefaults.standard.removeObject(forKey: "startTime")
+//    }
+}
+
+func fetchEndTime() -> Date? {
+    UserDefaults.standard.object(forKey: "endTime") as? Date
+}
+
+
+
+

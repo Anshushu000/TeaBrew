@@ -29,32 +29,50 @@ struct NewScheduleView: View {
                 Form{
                     HStack{
                         Text("Title:")
+                            .foregroundStyle(.text2)
+
                         TextField("Title", text: $title)
+                            .foregroundStyle(.black)
+
                     }
                     .listRowBackground(Color.formcolor)
                     .listRowSeparatorTint(Color.text2)
                     
                     HStack{
                         Text("Description:")
+                            .foregroundStyle(.text2)
+
                         TextField("Description", text: $desc)
+                            .foregroundStyle(.black)
+
                     }
                     .listRowBackground(Color.formcolor)
                     .listRowSeparatorTint(Color.text2)
                     
                     DatePicker("Date and time:", selection: $date)
+                        .foregroundStyle(.text2)
+
                         .listRowBackground(Color.formcolor)
                         .listRowSeparatorTint(Color.text2)
                     
                     HStack{
                         Text("Duration:")
+                            .foregroundStyle(.text2)
+
                         TextField("", value: $duration, format: .number)
+                            .foregroundStyle(.black)
+
                         Text("min")
+                            .foregroundStyle(.text2)
+
                     }
                     .listRowBackground(Color.formcolor)
                     .listRowSeparatorTint(Color.text2)
                     
                     VStack(alignment: .leading){
                         Text("Color:")
+                            .foregroundStyle(.text2)
+
                         HStack{
                             ForEach(mycolor.colors){
                                 i in

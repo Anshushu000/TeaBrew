@@ -2,87 +2,77 @@
 //  TimerView.swift
 //  TeaBrew
 //
-//  Created by anshu Li on 18/07/25.
+//  Created by anshu Li on 22/07/25.
 //
 
 import SwiftUI
 
 struct TimerView: View {
+    @State var index = 0
     
     @ObservedObject var viewModel = CoredataViewModel()
-    
-    @State var selectedStudyTime: Double = 60
-    
-    @State var studyTime: Double = 60
-    @State var restTime: Double = 300
-    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
-    @State var isStart = false
-    @State private var showingEditTimeSheet: Bool = false
-    
-    
     
     var body: some View {
         NavigationStack{
             VStack{
-                Image("timerTea")
-                
                 HStack{
-                    Text(timeString(from: Int(studyTime)))
-                        .font(.largeTitle)
-                        .onReceive(timer) { time in
-                            if isStart{
-                                if studyTime > 0 {
-                                    studyTime -= 1
-                                }else{
-                                    viewModel.createPomodoro(time: selectedStudyTime, timeDate: Date.now, isDone: true)
-                                    isStart.toggle()
-                                    studyTime = selectedStudyTime
-                                }
-                            }
-                            else {
-                                studyTime = selectedStudyTime
-                            }
-                        }
-                        .padding(.leading)
+                    Spacer()
+                    Image(systemName: "leaf.fill")
+                        .foregroundStyle(.leaf)
                     
-                    Image(systemName: "pencil")
-                        .font(.largeTitle)
-                }
-                .onTapGesture {
-                    showingEditTimeSheet.toggle()
+                    Text("100")
+                        .foregroundStyle(.text2)
+                        .bold()
+                        .padding(.trailing)
                 }
                 .padding()
                 
-                Button(action: {
-                    if isStart{
-                        isStart.toggle()
-                        studyTime = selectedStudyTime
+                HStack{
+                    Button(action: {
+                        self.index = 0
                         
-                        viewModel.createPomodoro(time: selectedStudyTime, timeDate: Date.now, isDone: false)
+                    }, label: {
+                        Text("Study Time")
+                            .foregroundStyle(self.index == 0 ? .white : .gray)
+                            .bold()
+                            .padding(.vertical, 10)
+                            .frame(width: (UIScreen.main.bounds.width - 50)/2)
                         
-                    }else{
-                        isStart.toggle()
-                        
-                    }
-                }, label: {
-                    Text( isStart ? "Cancel" : "Start")
-                        .foregroundStyle(.white)
-                        .background(
-                            RoundedRectangle(cornerRadius: 10)
-                                .frame(width: 150, height: 50)
-                                .foregroundStyle( isStart ? .tea1 : .text1)
-                        )
+                    })
+                    .background(self.index == 0 ? .text1 : .clear)
+                    .clipShape(Capsule())
                     
-                })
+                    Button(action: {
+                        self.index = 1
+                        
+                    }, label: {
+                        Text("Rest Time")
+                            .foregroundStyle(self.index == 1 ? .white : .gray)
+                            .bold()
+                            .padding(.vertical, 10)
+                            .frame(width: (UIScreen.main.bounds.width - 50)/2)
+                        
+                    })
+                    .background(self.index == 1 ? .text1 : .clear)
+                    .clipShape(Capsule())
+                }
+                .background(Color.black.opacity(0.1))
+                .clipShape(Capsule())
+                .padding(.vertical)
+                
+                if index == 0{
+                    StudyTimeView()
+                        .padding()
+                } else{
+                    RestTimerView()
+                        .padding()
+                }
+                
                 
             }
             .navigationTitle("Timer")
             .frame(width: UIScreen.main.bounds.width, height: UIScreen.main.bounds.height)
             .background(Color.background)
-            .sheet(isPresented: $showingEditTimeSheet){
-                EditTimerView(selectedStudyTime: $selectedStudyTime, selectedRestTime: $restTime)
-            }
-            
         }
     }
 }
