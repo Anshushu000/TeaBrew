@@ -12,8 +12,8 @@ struct StudyTimeView: View {
     
     @ObservedObject var viewModel = CoredataViewModel()
     
-    @State var selectedStudyTime: Double = 30
-    @State var studyTime: Double = 30
+    @State var selectedStudyTime: Double = 60
+    @State var studyTime: Double = 60
     @State var selectedRestTime: Double = 10
     @State var restTime: Double = 10
     
@@ -21,15 +21,15 @@ struct StudyTimeView: View {
     @State var isStart = false
     @State private var showingEditTimeSheet: Bool = false
     
+    @AppStorage("coins") var coins = 0
+    
     
 
     
     var body: some View {
             VStack{
                 Image("timerTea")
-                    
 
-                
                 HStack{
                     Text(timeString(from: Int(studyTime)))
                         .foregroundStyle(.text2)
@@ -41,9 +41,16 @@ struct StudyTimeView: View {
                                 }else{
                                     viewModel.createPomodoro(time: selectedStudyTime, timeDate: Date.now, isDone: true)
                                     
+                                    coins += Int(selectedStudyTime)/60
                                     
                                     //save your coins here too
-                                    
+//                                    if (viewModel.coins == nil){
+//                                        viewModel.createCoins(coinsValue: Int16(selectedStudyTime/60))
+//                                    }else{
+//                                        let leafCoins = viewModel.coins!.coinsValue + Int16(selectedStudyTime/60)
+//                                        
+//                                        viewModel.updateCoins(coins: viewModel.coins!, coinsValue: leafCoins)
+//                                    }
                                     
                                     isStart.toggle()
                                     studyTime = selectedStudyTime
@@ -109,6 +116,8 @@ struct StudyTimeView: View {
                         print(error.localizedDescription)
                     }
                 }
+                
+                viewModel.getCoins()
             }
         
         }

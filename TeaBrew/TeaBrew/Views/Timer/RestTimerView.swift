@@ -9,8 +9,8 @@ import SwiftUI
 
 struct RestTimerView: View {
     
-    @State var selectedStudyTime: Double = 30
-    @State var studyTime: Double = 30
+    @State var selectedStudyTime: Double = 60
+    @State var studyTime: Double = 60
     @State var selectedRestTime: Double = 10
     @State var restTime: Double = 10
     

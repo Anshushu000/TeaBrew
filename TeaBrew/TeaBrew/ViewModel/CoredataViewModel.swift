@@ -11,7 +11,6 @@ import Foundation
 class CoredataViewModel: ObservableObject{
     @Published var schedules: [Schedule] = []
     @Published var pomodoro: [Pomodoro] = []
-    @Published var coins: [Coins] = []
     
     // Schedule View Model
     func getSchedule(){
@@ -24,7 +23,7 @@ class CoredataViewModel: ObservableObject{
     }
     
     func updateSchedule(schedule: Schedule, title: String, desc: String, date: Date, color: String, duration: Int16){
-        _ = CoreDataModel.shared.updateSchedule(schedule: schedule, title: title, desc: desc, date: date, color:color, duration: duration)
+        CoreDataModel.shared.updateSchedule(schedule: schedule, title: title, desc: desc, date: date, color:color, duration: duration)
         
     }
     
@@ -43,18 +42,5 @@ class CoredataViewModel: ObservableObject{
     }
     
     
-    //Coins View Model
-    func getCoins(){
-        coins = CoreDataModel.shared.fetchAllCoins()
-    }
-    
-    func createCoins(coinsValue: Int16){
-        let result = CoreDataModel.shared.createCoins(coinsValue: coinsValue)
-        self.coins.append(result)
-    }
-    
-    func updateCoins(coins:Coins, coinsValue: Int16){
-        _ = CoreDataModel.shared.updateCoins(coins: coins, coinsValue: coinsValue)
-    }
     
 }

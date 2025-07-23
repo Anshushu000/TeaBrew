@@ -9,6 +9,7 @@ import SwiftUI
 
 struct TimerView: View {
     @State var index = 0
+    @AppStorage("coins") var coins = 0
     
     @ObservedObject var viewModel = CoredataViewModel()
     
@@ -20,12 +21,13 @@ struct TimerView: View {
                     Image(systemName: "leaf.fill")
                         .foregroundStyle(.leaf)
                     
-                    Text("100")
+                    Text("\(coins)")
                         .foregroundStyle(.text2)
                         .bold()
                         .padding(.trailing)
                 }
                 .padding()
+                
                 
                 HStack{
                     Button(action: {
@@ -67,12 +69,15 @@ struct TimerView: View {
                     RestTimerView()
                         .padding()
                 }
+                Spacer()
                 
                 
             }
             .navigationTitle("Timer")
-            .frame(width: UIScreen.main.bounds.width, height: UIScreen.main.bounds.height)
             .background(Color.background)
+            .onAppear(){
+                viewModel.getCoins()
+            }
         }
     }
 }

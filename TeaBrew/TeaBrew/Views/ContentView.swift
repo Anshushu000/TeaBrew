@@ -8,6 +8,8 @@
 import SwiftUI
 
 struct ContentView: View {
+    @AppStorage("coins") var coins = 0
+    
     var body: some View {
         TabView{
             TimerView()
