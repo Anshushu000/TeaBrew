@@ -12,6 +12,7 @@ class CoredataViewModel: ObservableObject{
     @Published var schedules: [Schedule] = []
     @Published var pomodoro: [Pomodoro] = []
     @Published var coins: Coins?
+    @Published var tea: Tea?
     
     // Schedule View Model
     func getSchedule(){
@@ -60,5 +61,22 @@ class CoredataViewModel: ObservableObject{
     }
     
     
+    // Tea View Model
+    func getTea(){
+        self.tea = CoreDataModel.shared.fetchTea()
+    }
+    
+    func createTea(greenTea: Bool, blackTea: Bool, whiteTea: Bool){
+        let result = CoreDataModel.shared.createTea(greenTea: greenTea, blackTea: blackTea, whiteTea: whiteTea)
+        self.tea = result
+    }
+
+    public func updateBlackTea(tea: Tea, blackTea: Bool){
+        CoreDataModel.shared.updateBlackTea(tea: tea, blackTea: blackTea)
+    }
+    
+    public func updateWhiteTea(tea: Tea, whiteTea: Bool){
+        CoreDataModel.shared.updateWhiteTea(tea: tea, whiteTea: whiteTea)
+    }
     
 }

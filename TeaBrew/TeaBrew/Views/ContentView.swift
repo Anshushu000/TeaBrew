@@ -10,11 +10,15 @@ import SwiftUI
 struct ContentView: View {
 
     var coreDataViewModel = CoredataViewModel()
+    let navigationTitleColor = NavigationTitleColor()
     
     init() {
         coreDataViewModel.getCoins()
+        coreDataViewModel.getTea()
         if coreDataViewModel.coins == nil {
             coreDataViewModel.createCoins(coinsValue: 0)
+        }else if coreDataViewModel.tea == nil {
+            coreDataViewModel.createTea(greenTea: true, blackTea: false, whiteTea: false)
         }
     }
     
@@ -31,7 +35,7 @@ struct ContentView: View {
                 }
                 .toolbarBackground(.text1, for: .tabBar)
             
-            TimerLineView()
+            AchievementView(viewModel: coreDataViewModel)
                 .tabItem{
                     Label("Achievement", systemImage: "tree.fill")
                 }

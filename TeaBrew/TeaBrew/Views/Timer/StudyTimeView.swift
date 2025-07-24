@@ -23,7 +23,7 @@ struct StudyTimeView: View {
     @State private var isSuccess: Bool = false
     @State private var isFailure: Bool = false
     
-    @AppStorage("coins") var coins = 0
+//    @AppStorage("coins") var coins = 0
     
     
     var body: some View {
@@ -65,7 +65,6 @@ struct StudyTimeView: View {
                                 }else{
                                     viewModel.createPomodoro(time: selectedStudyTime, timeDate: Date.now, isDone: true)
                                     
-                                    coins += Int(selectedStudyTime)/60
                                     
                                     //save your coins here too
                                     if (viewModel.coins == nil){

@@ -9,6 +9,8 @@ import SwiftUI
 
 struct ShoppingComponent: View {
     @State var isLocked: Bool
+    var teaName: String
+    var value: Int16
     
     var body: some View {
         
@@ -28,13 +30,14 @@ struct ShoppingComponent: View {
                     Image(systemName: "leaf")
                         .foregroundStyle(.text2)
                         .font(.largeTitle)
-                        .padding()
+                        .padding(.trailing)
                     
-                    Text("Green Tea")
+                    Text(teaName)
                         .foregroundStyle(.text2)
                         .font(.title)
-                        .padding(.trailing, 100)
+                        .padding(.trailing)
                 }
+                .padding()
             }
             else{
                 HStack{
@@ -43,7 +46,7 @@ struct ShoppingComponent: View {
                         .font(.largeTitle)
                         .padding()
                     
-                    Text("Green Tea")
+                    Text(teaName)
                         .foregroundStyle(.text2)
                         .font(.title)
                         .padding(.trailing)
@@ -56,7 +59,7 @@ struct ShoppingComponent: View {
                         HStack{
                             Image(systemName: "leaf.fill")
                                 .foregroundStyle(.leaf)
-                            Text("1000")
+                            Text("\(value)")
                                 .foregroundStyle(.text2)
                         }
                     }
@@ -64,9 +67,10 @@ struct ShoppingComponent: View {
                 }
             }
         }
+        .padding()
     }
 }
 
 #Preview {
-    ShoppingComponent(isLocked: false)
+    ShoppingComponent(isLocked: false, teaName: "Black Tea", value: 1000)
 }

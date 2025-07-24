@@ -148,9 +148,35 @@ class CoreDataModel{
     public func createTea(greenTea: Bool, blackTea: Bool, whiteTea: Bool) -> Tea{
         let tea = Tea(context: viewContext)
         
-        
+        tea.blackTea = blackTea
+        tea.greenTea = greenTea
+        tea.whiteTea = whiteTea
         
         saveContext()
         return tea
     }
+    
+    public func fetchTea() -> Tea? {
+        let fetchRequest: NSFetchRequest<Tea> = Tea.fetchRequest()
+        
+        do {
+            let result = try viewContext.fetch(fetchRequest)
+            return result.first
+        } catch {
+            print("Error fetching ToDos: \(error.localizedDescription)")
+            return nil
+        }
+    }
+    
+    public func updateBlackTea(tea: Tea, blackTea:Bool){
+        tea.blackTea = blackTea
+        saveContext()
+    }
+    
+    public func updateWhiteTea(tea: Tea, whiteTea:Bool){
+        tea.whiteTea = whiteTea
+        saveContext()
+    }
+    
+    
 }
