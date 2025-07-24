@@ -111,5 +111,46 @@ class CoreDataModel{
         }
     }
     
+
     
+    
+    
+    //Coins Model
+    
+    public func createCoins(coinsValue: Int16) -> Coins{
+        let coins = Coins(context: viewContext)
+        
+        coins.coins = coinsValue
+        saveContext()
+        return coins
+    }
+    
+    
+    public func fetchCoin() -> Coins? {
+        let fetchRequest: NSFetchRequest<Coins> = Coins.fetchRequest()
+        
+        do {
+            let result = try viewContext.fetch(fetchRequest)
+            return result.first
+        } catch {
+            print("Error fetching ToDos: \(error.localizedDescription)")
+            return nil
+        }
+    }
+    
+    public func updateCoins(coins: Coins, coinsValue: Int16){
+        
+        coins.coins = coinsValue
+        saveContext()
+    }
+    
+    // Teas Model
+    public func createTea(greenTea: Bool, blackTea: Bool, whiteTea: Bool) -> Tea{
+        let tea = Tea(context: viewContext)
+        
+        
+        
+        saveContext()
+        return tea
+    }
 }

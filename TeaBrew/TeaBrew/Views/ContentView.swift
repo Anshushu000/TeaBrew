@@ -8,11 +8,19 @@
 import SwiftUI
 
 struct ContentView: View {
-    @AppStorage("coins") var coins = 0
+
+    var coreDataViewModel = CoredataViewModel()
+    
+    init() {
+        coreDataViewModel.getCoins()
+        if coreDataViewModel.coins == nil {
+            coreDataViewModel.createCoins(coinsValue: 0)
+        }
+    }
     
     var body: some View {
         TabView{
-            TimerView()
+            TimerView(viewModel: coreDataViewModel)
                 .tabItem{
                     Label("Timer", systemImage: "leaf.fill")
                 }
@@ -29,9 +37,6 @@ struct ContentView: View {
                 }
                 .toolbarBackground(.text1, for: .tabBar)
         }
-        
-        
-
     }
 }
 

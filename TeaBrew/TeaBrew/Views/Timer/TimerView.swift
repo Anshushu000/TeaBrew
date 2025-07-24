@@ -9,9 +9,9 @@ import SwiftUI
 
 struct TimerView: View {
     @State var index = 0
-    @AppStorage("coins") var coins = 0
+//    @AppStorage("coins") var coins = 0
     
-    @ObservedObject var viewModel = CoredataViewModel()
+    @ObservedObject var viewModel: CoredataViewModel
     
     var body: some View {
         NavigationStack{
@@ -21,13 +21,12 @@ struct TimerView: View {
                     Image(systemName: "leaf.fill")
                         .foregroundStyle(.leaf)
                     
-                    Text("\(coins)")
+                    Text("\(viewModel.coins?.coins ?? 2)")
                         .foregroundStyle(.text2)
                         .bold()
                         .padding(.trailing)
                 }
-                .padding()
-                
+                .padding(.horizontal)
                 
                 HStack{
                     Button(action: {
@@ -63,7 +62,7 @@ struct TimerView: View {
                 .padding(.vertical)
                 
                 if index == 0{
-                    StudyTimeView()
+                    StudyTimeView(viewModel: viewModel)
                         .padding()
                 } else{
                     RestTimerView()
@@ -78,10 +77,12 @@ struct TimerView: View {
             .onAppear(){
                 viewModel.getCoins()
             }
+
         }
     }
 }
 
-#Preview {
-    TimerView()
-}
+
+//#Preview {
+//    TimerView()
+//}

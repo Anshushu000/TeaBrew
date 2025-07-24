@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ShoppingComponent: View {
-    var isLocked = false
+    @State var isLocked: Bool
     
     var body: some View {
         
@@ -23,24 +23,50 @@ struct ShoppingComponent: View {
                         .foregroundStyle(.text2)
                 }
             
-            HStack{
-                Image(systemName: "leaf")
-                    .foregroundStyle(.text2)
-                    .font(.largeTitle)
+            if isLocked{
+                HStack{
+                    Image(systemName: "leaf")
+                        .foregroundStyle(.text2)
+                        .font(.largeTitle)
+                        .padding()
+                    
+                    Text("Green Tea")
+                        .foregroundStyle(.text2)
+                        .font(.title)
+                        .padding(.trailing, 100)
+                }
+            }
+            else{
+                HStack{
+                    Image(systemName: "leaf")
+                        .foregroundStyle(.text2)
+                        .font(.largeTitle)
+                        .padding()
+                    
+                    Text("Green Tea")
+                        .foregroundStyle(.text2)
+                        .font(.title)
+                        .padding(.trailing)
+                    
+                    VStack{
+                        Image(systemName: "lock.fill")
+                            .font(.title)
+                            .padding(.bottom, 0.5)
+                            .foregroundStyle(.text1)
+                        HStack{
+                            Image(systemName: "leaf.fill")
+                                .foregroundStyle(.leaf)
+                            Text("1000")
+                                .foregroundStyle(.text2)
+                        }
+                    }
                     .padding()
-                
-                Text("Green Tea")
-                    .foregroundStyle(.text2)
-                    .font(.title)
-                    .padding(.trailing, 100)
-                
-                
-                
+                }
             }
         }
     }
 }
 
 #Preview {
-    ShoppingComponent()
+    ShoppingComponent(isLocked: false)
 }

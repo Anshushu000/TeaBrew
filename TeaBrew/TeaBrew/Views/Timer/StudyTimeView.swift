@@ -10,7 +10,7 @@ import UserNotifications
 
 struct StudyTimeView: View {
     
-    @ObservedObject var viewModel = CoredataViewModel()
+    @ObservedObject var viewModel: CoredataViewModel
     
     @State var selectedStudyTime: Double = 60
     @State var studyTime: Double = 60
@@ -20,16 +20,40 @@ struct StudyTimeView: View {
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     @State var isStart = false
     @State private var showingEditTimeSheet: Bool = false
+    @State private var isSuccess: Bool = false
+    @State private var isFailure: Bool = false
     
     @AppStorage("coins") var coins = 0
     
     
-
-    
     var body: some View {
+        if isSuccess{
+            VStack{
+                SuccessView()
+                Button(action: {
+                    isSuccess.toggle()
+                }, label: {
+                    BackComponent()
+                })
+            }
+            .frame(width: UIScreen.main.bounds.width, height: UIScreen.main.bounds.height)
+            .background(Color.background)
+        }else if isFailure{
+            VStack{
+                FailureView()
+                Button(action: {
+                    isFailure.toggle()
+                }, label: {
+                    BackComponent()
+                })
+            }
+            .frame(width: UIScreen.main.bounds.width, height: UIScreen.main.bounds.height)
+            .background(Color.gray)
+        }else{
             VStack{
                 Image("timerTea")
-
+                    .padding()
+                
                 HStack{
                     Text(timeString(from: Int(studyTime)))
                         .foregroundStyle(.text2)
@@ -44,14 +68,14 @@ struct StudyTimeView: View {
                                     coins += Int(selectedStudyTime)/60
                                     
                                     //save your coins here too
-//                                    if (viewModel.coins == nil){
-//                                        viewModel.createCoins(coinsValue: Int16(selectedStudyTime/60))
-//                                    }else{
-//                                        let leafCoins = viewModel.coins!.coinsValue + Int16(selectedStudyTime/60)
-//                                        
-//                                        viewModel.updateCoins(coins: viewModel.coins!, coinsValue: leafCoins)
-//                                    }
-                                    
+                                    if (viewModel.coins == nil){
+                                        viewModel.createCoins(coinsValue: Int16(selectedStudyTime/60))
+                                    }else{
+                                        let leafCoins = (viewModel.coins!.coins) + Int16(selectedStudyTime/60)
+                                        
+                                        viewModel.updateCoins(coins: viewModel.coins!, coinsValue: leafCoins)
+                                    }
+                                    isSuccess.toggle()
                                     isStart.toggle()
                                     studyTime = selectedStudyTime
                                 }
@@ -65,7 +89,7 @@ struct StudyTimeView: View {
                     Image(systemName: "pencil")
                         .font(.largeTitle)
                         .foregroundStyle(.text2)
-
+                    
                 }
                 .onTapGesture {
                     showingEditTimeSheet.toggle()
@@ -74,6 +98,7 @@ struct StudyTimeView: View {
                 
                 Button(action: {
                     if isStart{
+                        isFailure.toggle()
                         isStart.toggle()
                         studyTime = selectedStudyTime
                         
@@ -94,6 +119,8 @@ struct StudyTimeView: View {
                     }
                 }, label: {
                     Text( isStart ? "Cancel" : "Start")
+                        .bold()
+                        .padding()
                         .foregroundStyle(.white)
                         .background(
                             RoundedRectangle(cornerRadius: 10)
@@ -108,6 +135,9 @@ struct StudyTimeView: View {
                 EditTimerView(selectedStudyTime: $selectedStudyTime, selectedRestTime: $selectedRestTime)
             }
             .onAppear(){
+                
+                viewModel.getCoins()
+                
                 UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]){
                     sucess, error in
                     if sucess{
@@ -117,12 +147,12 @@ struct StudyTimeView: View {
                     }
                 }
                 
-                viewModel.getCoins()
             }
-        
+            
         }
+    }
 }
 
-#Preview {
-    StudyTimeView()
-}
+//#Preview {
+//    StudyTimeView()
+//}

@@ -8,9 +8,13 @@
 import SwiftUI
 
 struct ShoppingView: View {
+    @State var isLocked = false
+    
     var body: some View {
         NavigationStack{
             VStack{
+                
+                    
                 
             }
             .navigationTitle("Shopping")

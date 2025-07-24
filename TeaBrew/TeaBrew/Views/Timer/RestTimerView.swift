@@ -21,6 +21,7 @@ struct RestTimerView: View {
     var body: some View {
         VStack{
             Image("timerTea")
+                .padding()
             
             HStack{
                 Text(timeString(from: Int(restTime)))
@@ -72,6 +73,8 @@ struct RestTimerView: View {
                 }
             }, label: {
                 Text( isStart ? "Cancel" : "Start")
+                    .bold()
+                    .padding()
                     .foregroundStyle(.white)
                     .background(
                         RoundedRectangle(cornerRadius: 10)
