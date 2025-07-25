@@ -7,12 +7,28 @@
 
 import SwiftUI
 
+//MARK: - Time Line View
 struct TimerLineView: View {
     @ObservedObject var viewModel = CoredataViewModel()
+    @ObservedObject var coredataModel: CoredataViewModel
     
     var body: some View {
         NavigationStack{
             VStack{
+                //leaf coins
+                HStack{
+                    Spacer()
+                    Image(systemName: "leaf.fill")
+                        .foregroundStyle(.leaf)
+                    
+                    Text("\(coredataModel.coins?.coins ?? 2)")
+                        .foregroundStyle(.text2)
+                        .bold()
+                        .padding(.trailing)
+                }
+                .padding(.horizontal)
+                
+                //listed pomodoro component
                 List(viewModel.pomodoro){
                     i in
                         TimeLineComponent(pomodoro: i)
@@ -20,7 +36,6 @@ struct TimerLineView: View {
                         .listRowSeparator(.hidden)
                 }
                 .scrollContentBackground(.hidden)
-                
             }
             .onAppear(){
                 viewModel.getPomodoro()
@@ -31,6 +46,6 @@ struct TimerLineView: View {
     }
 }
 
-#Preview {
-    TimerLineView()
-}
+//#Preview {
+//    TimerLineView()
+//}

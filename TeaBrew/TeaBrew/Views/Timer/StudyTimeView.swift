@@ -8,6 +8,7 @@
 import SwiftUI
 import UserNotifications
 
+//MARK: - Study Time View
 struct StudyTimeView: View {
     
     @ObservedObject var viewModel: CoredataViewModel
@@ -24,9 +25,9 @@ struct StudyTimeView: View {
     @State private var isFailure: Bool = false
     
 //    @AppStorage("coins") var coins = 0
-    
-    
+
     var body: some View {
+        //See the condition to show the SuccessView and FailureView
         if isSuccess{
             VStack{
                 SuccessView()
@@ -63,10 +64,10 @@ struct StudyTimeView: View {
                                 if studyTime > 0 {
                                     studyTime -= 1
                                 }else{
+                                    //save success pomodoro
                                     viewModel.createPomodoro(time: selectedStudyTime, timeDate: Date.now, isDone: true)
-                                    
-                                    
-                                    //save your coins here too
+
+                                    //save coins here too
                                     if (viewModel.coins == nil){
                                         viewModel.createCoins(coinsValue: Int16(selectedStudyTime/60))
                                     }else{
@@ -100,11 +101,11 @@ struct StudyTimeView: View {
                         isFailure.toggle()
                         isStart.toggle()
                         studyTime = selectedStudyTime
-                        
+                        //save failure pomodoro
                         viewModel.createPomodoro(time: selectedStudyTime, timeDate: Date.now, isDone: false)
                     }else{
                         isStart.toggle()
-                        
+                        //Notification
                         let content = UNMutableNotificationContent()
                         content.title = "Study Time Ended!"
                         content.subtitle = "It's time to break"

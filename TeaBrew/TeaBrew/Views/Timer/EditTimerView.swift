@@ -7,10 +7,13 @@
 
 import SwiftUI
 
+//MARK: Edit Timer View
 struct EditTimerView: View {
+    
     @State var studyTime: Double = 1200
     @State var restTime: Double = 300
     @Environment(\.dismiss) var dismiss
+    //Binding Atributes
     @Binding var selectedStudyTime: Double
     @Binding var selectedRestTime: Double
     
@@ -19,22 +22,24 @@ struct EditTimerView: View {
     var body: some View {
         NavigationStack{
             VStack(alignment: .leading){
+                
+                //Study Time
                 HStack{
                     Text("Study Time:")
                         .font(.largeTitle)
                     Text(minuteString(from: Int(studyTime)))
                         .font(.title)
                 }
-                
+                ///slider with 5 min step
                 Slider(value: Binding(
                     get: { studyTime },
                     set: { studyTime = $0 }
                 ),
-                       in: 0...7200,
+                       in: 300...7200,
                        step: 300)
                     .padding()
                 
-                
+                //Rest Time
                 HStack{
                     Text("Rest Time:")
                         .font(.largeTitle)
@@ -46,8 +51,10 @@ struct EditTimerView: View {
                     get: { restTime },
                     set: { restTime = $0 }
                 ),
-                       in: 0...7200,
+                       in: 300...7200,
                        step: 300)
+                
+                //Change Thumb(Slider) Image
                 .onAppear {
                         let thumbImage = UIImage(systemName: "leaf.fill")
                     UISlider.appearance().setThumbImage(thumbImage, for: .normal)
@@ -71,6 +78,7 @@ struct EditTimerView: View {
                 }
                 
                 ToolbarItem(placement: .navigationBarTrailing) {
+                    //Save Binding
                     Button("Done") {
                         selectedStudyTime = studyTime
                         selectedRestTime = restTime

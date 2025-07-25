@@ -34,13 +34,15 @@ extension Calendar{
     }
 }
 
-
+// MARK: - String Teme 
+//String Time of form 00:00
 func timeString(from seconds: Int) -> String{
     let minutes = seconds / 60
     let seconds = seconds % 60
     return String(format: "%02d:%02d", minutes, seconds)
 }
 
+//String time of form min
 func minuteString(from seconds: Int) -> String{
     let minutes = seconds / 60
     return String(format: "%02dmin", minutes)

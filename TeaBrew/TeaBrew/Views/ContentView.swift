@@ -12,6 +12,7 @@ struct ContentView: View {
     var coreDataViewModel = CoredataViewModel()
     let navigationTitleColor = NavigationTitleColor()
     
+    // Init Coins and Tea. If they don't exist, create one
     init() {
         coreDataViewModel.getCoins()
         coreDataViewModel.getTea()

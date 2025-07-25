@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+//MARK: - Failure View
 struct FailureView: View {
     var body: some View {
         VStack{

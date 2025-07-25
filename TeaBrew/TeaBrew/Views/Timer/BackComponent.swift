@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+// MARK: - Back button component
 struct BackComponent: View {
     var body: some View {
         VStack{
@@ -19,7 +20,6 @@ struct BackComponent: View {
                         .foregroundStyle(.text2)
                 )
                 .padding(.bottom, 100)
-           
         }
     }
 }

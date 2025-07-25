@@ -7,8 +7,9 @@
 
 import SwiftUI
 
+//MARK: - Shopping Component
 struct ShoppingComponent: View {
-    @State var isLocked: Bool
+    @State var isUnlocked: Bool
     var teaName: String
     var value: Int16
     
@@ -17,40 +18,22 @@ struct ShoppingComponent: View {
         ZStack{
             RoundedRectangle(cornerRadius: 10)
                 .frame(width: 350, height: 100)
-                .foregroundStyle( isLocked ? .leaf : .cinza)
-                .overlay{
-                    RoundedRectangle(cornerRadius: 10)
-                        .stroke(lineWidth: 2)
-                        .frame(width: 350, height: 100)
-                        .foregroundStyle(.text2)
-                }
+                .foregroundStyle( isUnlocked ? .leaf : .cinza)
             
-            if isLocked{
-                HStack{
-                    Image(systemName: "leaf")
-                        .foregroundStyle(.text2)
-                        .font(.largeTitle)
-                        .padding(.trailing)
-                    
-                    Text(teaName)
-                        .foregroundStyle(.text2)
-                        .font(.title)
-                        .padding(.trailing)
-                }
-                .padding()
-            }
-            else{
-                HStack{
-                    Image(systemName: "leaf")
-                        .foregroundStyle(.text2)
-                        .font(.largeTitle)
-                        .padding()
-                    
-                    Text(teaName)
-                        .foregroundStyle(.text2)
-                        .font(.title)
-                        .padding(.trailing)
-                    
+            
+            HStack{
+                Image(systemName: "leaf")
+                    .foregroundStyle(.text2)
+                    .font(.largeTitle)
+                    .padding(.trailing)
+                
+                Text(teaName)
+                    .foregroundStyle(.text2)
+                    .font(.title)
+                    .padding(.trailing)
+                
+                ///Locked item
+                if !isUnlocked{
                     VStack{
                         Image(systemName: "lock.fill")
                             .font(.title)
@@ -62,15 +45,16 @@ struct ShoppingComponent: View {
                             Text("\(value)")
                                 .foregroundStyle(.text2)
                         }
+                        .padding(.trailing)
                     }
-                    .padding()
                 }
+                
             }
+            .padding()
         }
-        .padding()
     }
 }
 
 #Preview {
-    ShoppingComponent(isLocked: false, teaName: "Black Tea", value: 1000)
+    ShoppingComponent(isUnlocked: false, teaName: "Black Tea", value: 1000)
 }

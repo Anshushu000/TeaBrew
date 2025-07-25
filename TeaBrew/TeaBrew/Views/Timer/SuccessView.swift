@@ -6,7 +6,7 @@
 //
 
 import SwiftUI
-
+//MARK: - Success View
 struct SuccessView: View {
     var body: some View {
             VStack{
@@ -19,13 +19,9 @@ struct SuccessView: View {
                 Text("You've successfully brewed a perfect cup of tea -- time to relax and enjoy the moment!")
                     .font(.callout)
                     .foregroundStyle(.text1)
-                    .padding()
-                    
+                    .padding()   
             }
             .padding()
-
-
-        
     }
 }
 

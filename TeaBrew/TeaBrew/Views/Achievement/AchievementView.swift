@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+// MARK: - Achievement View
 struct AchievementView: View {
     
     @ObservedObject var viewModel: CoredataViewModel
@@ -18,19 +19,16 @@ struct AchievementView: View {
                     RoundedRectangle(cornerRadius: 10)
                         .frame(width: 350, height: 50)
                         .foregroundStyle(.leaf)
-                        .overlay{
-                            RoundedRectangle(cornerRadius: 10)
-                                .stroke(lineWidth: 2)
-                                .frame(width: 350, height: 50)
-                                .foregroundStyle(.text2)
-                        }
                     HStack{
                         Text("Time Line")
                             .foregroundStyle(.text2)
                             .font(.title2)
                             .padding()
+                        
                         Spacer()
-                        NavigationLink(destination: TimerLineView(), label: {
+                        
+                        NavigationLink(destination: TimerLineView(coredataModel: viewModel), //same view model (coins)
+                                       label: {
                             Image(systemName: "chevron.right")
                                 .foregroundStyle(.text2)
                                 .font(.title2)
@@ -47,12 +45,6 @@ struct AchievementView: View {
                     RoundedRectangle(cornerRadius: 10)
                         .frame(width: 350, height: 50)
                         .foregroundStyle(.leaf)
-                        .overlay{
-                            RoundedRectangle(cornerRadius: 10)
-                                .stroke(lineWidth: 2)
-                                .frame(width: 350, height: 50)
-                                .foregroundStyle(.text2)
-                        }
                     HStack{
                         Text("Shopping")
                             .foregroundStyle(.text2)

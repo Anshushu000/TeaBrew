@@ -6,14 +6,14 @@
 //
 
 import SwiftUI
-
+//MARK: - Edit Schedule View
 struct EditScheduleView: View {
     
     @Environment(\.dismiss) var dismiss
     @ObservedObject public var schedule: Schedule
     @ObservedObject var viewModel = CoredataViewModel()
     
-    
+    // Schedule Atributes 
     @State var title: String
     @State var desc: String
     @State private var date = Date()
@@ -109,6 +109,7 @@ struct EditScheduleView: View {
                 }
                 .scrollContentBackground(.hidden)
                 
+                ///Delete schedule
                 Text("Delete")
                     .background(
                         RoundedRectangle(cornerRadius: 10)

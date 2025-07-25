@@ -6,7 +6,9 @@
 //
 
 import SwiftUI
+//MARK: - Time Line Component
 
+//TODO: - DELETE pomodoro item with coins
 struct TimeLineComponent: View {
     @ObservedObject public var pomodoro: Pomodoro
     @ObservedObject var viewModel = CoredataViewModel()
@@ -16,13 +18,8 @@ struct TimeLineComponent: View {
             RoundedRectangle(cornerRadius: 10)
                 .frame(width: 350, height: 100)
                 .foregroundStyle( pomodoro.isDone ? .leaf : .cinza)
-                .overlay{
-                    RoundedRectangle(cornerRadius: 10)
-                        .stroke(lineWidth: 2)
-                        .frame(width: 350, height: 100)
-                        .foregroundStyle(.text2)
-                }
             
+            ///Pomodoro Time 
             HStack{
                 VStack(alignment: .leading){
                     Text((pomodoro.timeDate?.formatted(date: .long, time: .omitted))!)
@@ -33,8 +30,6 @@ struct TimeLineComponent: View {
                     Text(minuteString(from: Int(pomodoro.time)))
                         .padding(.top, 0.5)
                         .foregroundStyle(.text2)
-
-                    
                 }
                 .padding(.trailing, 40)
                 
@@ -46,19 +41,13 @@ struct TimeLineComponent: View {
                     Text( pomodoro.isDone ? "Success" : "Failure")
                         .font(.title2)
                         .foregroundStyle(.text2)
-
-                    
-                    
                 }
                 .padding(.leading, 30)
             }
-            
         }
         .onAppear(){
             viewModel.getPomodoro()
         }
-        
-            
     }
 }
 

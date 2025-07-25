@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+//MARK: - Timer View
 struct TimerView: View {
     @State var index = 0
 //    @AppStorage("coins") var coins = 0
@@ -16,6 +17,7 @@ struct TimerView: View {
     var body: some View {
         NavigationStack{
             VStack{
+                // leaf Coins
                 HStack{
                     Spacer()
                     Image(systemName: "leaf.fill")
@@ -28,6 +30,7 @@ struct TimerView: View {
                 }
                 .padding(.horizontal)
                 
+                // Custom Picker button
                 HStack{
                     Button(action: {
                         self.index = 0
@@ -61,6 +64,13 @@ struct TimerView: View {
                 .clipShape(Capsule())
                 .padding(.vertical)
                 
+//                Picker("tabs", selection: $index){
+//                    Text("Study Time").tag(0)
+//                    Text("Rest Time").tag(1)
+//                }
+//                .pickerStyle(.segmented)
+//                .frame(width: 300)
+                
                 if index == 0{
                     StudyTimeView(viewModel: viewModel)
                         .padding()
@@ -69,8 +79,6 @@ struct TimerView: View {
                         .padding()
                 }
                 Spacer()
-                
-                
             }
             .navigationTitle("Timer")
             .background(Color.background)
