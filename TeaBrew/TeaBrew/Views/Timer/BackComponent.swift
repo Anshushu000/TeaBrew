@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-// MARK: - Back button component
+/// Back button component
 struct BackComponent: View {
     var body: some View {
         VStack{

@@ -7,7 +7,10 @@
 
 import SwiftUI
 
-//MARK: - Created New Schedule
+
+/// Created New Schedule
+///
+/// - get input of data and saved them
 struct NewScheduleView: View {
     @Environment(\.dismiss) var dismiss
     @ObservedObject var viewModel = CoredataViewModel()
@@ -17,7 +20,8 @@ struct NewScheduleView: View {
     @State var desc: String = ""
     @State private var date = Date()
     @State var duration: Int16 = 0
-    @State var selectcolor : String = "tea1" // using string to save coredata
+    /// start with color `tea1`
+    @State var selectcolor : String = "tea1"
 
     @State var mycolor: MyColores = MyColores()
     

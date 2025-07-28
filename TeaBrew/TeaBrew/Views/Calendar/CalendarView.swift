@@ -7,18 +7,24 @@
 
 import SwiftUI
 
-//MARK: - Calendar View
+
+/// Calendar View
+///
+/// - Display `DatePicker` to select date
+/// - List hour of day with schedule component
+/// - Add New Schedule
 struct CalendarView: View {
     @State public var selectDate = Date()
     @ObservedObject var viewModel = CoredataViewModel()
     
-    let hours = Calendar.current.hourOfDay // hour list
+    /// hour list
+    let hours = Calendar.current.hourOfDay
 
     var body: some View {
         NavigationStack{
             VStack{
                 VStack(alignment: .leading){
-                    //Select Day
+                    
                     DatePicker("Select Date:", selection: $selectDate, displayedComponents: [.date])
                         .padding(.bottom)
                         .foregroundStyle(.text2)
@@ -34,7 +40,6 @@ struct CalendarView: View {
                 }
                 .padding(.horizontal)
                 
-                //List hour of day with schedule component
                 List(hours, id: \.self){
                     time in
                     TimeLine(time:time, selectdate: selectDate)
@@ -47,7 +52,6 @@ struct CalendarView: View {
             .navigationTitle("Calendar")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    //Add New Schedule
                     NavigationLink(destination: NewScheduleView()){
                         Image(systemName: "plus")
                     }

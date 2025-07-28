@@ -29,7 +29,7 @@ class CoreDataModel{
         }
     }
     
-    //Save the changed context
+    /// Save the changed context
     public func saveContext(){
         if viewContext.hasChanges{
             do{
@@ -40,7 +40,8 @@ class CoreDataModel{
         }
     }
     
-    //Search Schedule
+    /// Search Schedule
+    /// - Returns: Return array of Schedule
     public func fetchAllSchedule() -> [Schedule]{
         let fetchRequest: NSFetchRequest<Schedule> = Schedule.fetchRequest()
         
@@ -53,7 +54,15 @@ class CoreDataModel{
         }
     }
     
-    //Create and save schedule
+    
+    /// Create and save schedule
+    /// - Parameters:
+    ///   - title: Title of schedule in String
+    ///   - desc: Description of schedule in String
+    ///   - date: Date of schedule in Date
+    ///   - color: Color of schedule in String
+    ///   - duration: Duration of schedule in Int16
+    /// - Returns: Return ``Schedule``
     public func createSchedule(title:String, desc:String, date:Date, color: String, duration: Int16) -> Schedule {
         let schedule = Schedule(context: viewContext)
         
@@ -67,7 +76,7 @@ class CoreDataModel{
         return schedule
     }
     
-    //Update Schedule
+    /// Update Schedule
     public func updateSchedule(schedule:Schedule, title:String, desc:String, date:Date, color: String, duration: Int16){
         
         schedule.title = title
@@ -80,14 +89,13 @@ class CoreDataModel{
     }
     
     
-    // Delete schedule
+    /// Delete schedule
     public func deleteSchedule(_ schedule: Schedule){
         viewContext.delete(schedule)
         saveContext()
     }
-    
-    
-    //Pomodoro Model
+
+    /// Create Pomodoro Model
     public func createPomodoro(time: Double, timeDate: Date, isDone: Bool) -> Pomodoro{
         let pomodoro = Pomodoro(context: viewContext)
         
@@ -111,12 +119,12 @@ class CoreDataModel{
         }
     }
     
+    public func deletePomodoro(_ pomodoro: Pomodoro){
+        viewContext.delete(pomodoro)
+        saveContext()
+    }
 
-    
-    
-    
     //Coins Model
-    
     public func createCoins(coinsValue: Int16) -> Coins{
         let coins = Coins(context: viewContext)
         

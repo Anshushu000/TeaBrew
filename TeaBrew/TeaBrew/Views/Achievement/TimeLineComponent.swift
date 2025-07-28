@@ -6,9 +6,10 @@
 //
 
 import SwiftUI
-//MARK: - Time Line Component
 
-//TODO: - DELETE pomodoro item with coins
+/// Time Line Component
+///
+/// Display the end time of ``pomodoro``
 struct TimeLineComponent: View {
     @ObservedObject public var pomodoro: Pomodoro
     @ObservedObject var viewModel = CoredataViewModel()
@@ -19,10 +20,9 @@ struct TimeLineComponent: View {
                 .frame(width: 350, height: 100)
                 .foregroundStyle( pomodoro.isDone ? .leaf : .cinza)
             
-            ///Pomodoro Time 
             HStack{
                 VStack(alignment: .leading){
-                    Text((pomodoro.timeDate?.formatted(date: .long, time: .omitted))!)
+                    Text(pomodoro.timeDate?.formatted(date: .long, time: .omitted) ?? "")
                         .font(.title)
                         .padding(.bottom, 0.5)
                         .foregroundStyle(.text2)

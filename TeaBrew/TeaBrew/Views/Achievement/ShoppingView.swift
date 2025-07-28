@@ -7,7 +7,10 @@
 
 import SwiftUI
 
-// MARK: - Shopping View
+/// Shopping View
+///
+/// Unlock button
+/// - If the game coins are greater than the unlocking amount, the coins will be reduced and new tea will be unlocked
 struct ShoppingView: View {
     @ObservedObject var viewModel: CoredataViewModel
     
@@ -33,9 +36,7 @@ struct ShoppingView: View {
                 
                 //Teas products
                 ShoppingComponent(isUnlocked: viewModel.tea!.greenTea, teaName: "Green Tea", value: 0)
-                
-                //Unlock button
-                /// If the game coins are greater than the unlocking amount, the coins will be reduced and new tea will be unlocked
+
                 Button(action: {
                     if viewModel.coins?.coins ?? 0 > blackTeaValue{
                         let leafCoins = (viewModel.coins!.coins) - blackTeaValue
@@ -46,7 +47,16 @@ struct ShoppingView: View {
                     ShoppingComponent(isUnlocked: viewModel.tea!.blackTea, teaName: "Black Tea", value: blackTeaValue)
                 })
                 
-                ShoppingComponent(isUnlocked: viewModel.tea!.whiteTea, teaName: "White Tea", value: whiteTeaValue)
+                Button(action: {
+                    if viewModel.coins?.coins ?? 0 > whiteTeaValue{
+                        let leafCoins = (viewModel.coins!.coins) - whiteTeaValue
+                        viewModel.updateCoins(coins: viewModel.coins!, coinsValue: leafCoins)
+                        viewModel.updateWhiteTea(tea: viewModel.tea!, whiteTea: true)
+                    }
+                }, label: {
+                    ShoppingComponent(isUnlocked: viewModel.tea!.whiteTea, teaName: "White Tea", value: whiteTeaValue)
+                })
+                
                 
                 Spacer()
                 

@@ -12,7 +12,7 @@ struct ContentView: View {
     var coreDataViewModel = CoredataViewModel()
     let navigationTitleColor = NavigationTitleColor()
     
-    // Init Coins and Tea. If they don't exist, create one
+    /// Init Coins and Tea. If they don't exist, create one
     init() {
         coreDataViewModel.getCoins()
         coreDataViewModel.getTea()
@@ -34,7 +34,7 @@ struct ContentView: View {
                 .tabItem{
                     Label("Calendar", systemImage: "laurel.trailing")
                 }
-                .toolbarBackground(.text1, for: .tabBar)
+                .toolbarBackground(.clear, for: .tabBar)
             
             AchievementView(viewModel: coreDataViewModel)
                 .tabItem{

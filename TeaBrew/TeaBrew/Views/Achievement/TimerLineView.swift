@@ -7,11 +7,11 @@
 
 import SwiftUI
 
-//MARK: - Time Line View
+/// Time Line View
 struct TimerLineView: View {
     @ObservedObject var viewModel = CoredataViewModel()
     @ObservedObject var coredataModel: CoredataViewModel
-    
+
     var body: some View {
         NavigationStack{
             VStack{
@@ -34,6 +34,17 @@ struct TimerLineView: View {
                         TimeLineComponent(pomodoro: i)
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
+                        .swipeActions {
+                            Button(role: .destructive) {
+                                if coredataModel.coins?.coins ?? 0 > 60{
+                                    let leafcoins = (coredataModel.coins!.coins) - 60
+                                    coredataModel.updateCoins(coins: coredataModel.coins!, coinsValue: leafcoins)
+                                    viewModel.deletePomodoro(i)
+                                }
+                            } label: {
+                                Image(systemName: "trash")
+                            }
+                        }
                 }
                 .scrollContentBackground(.hidden)
             }
@@ -41,6 +52,7 @@ struct TimerLineView: View {
                 viewModel.getPomodoro()
             }
             .navigationTitle("Time Line")
+//            .toolbarBackgroundVisibility(.hidden, for: .navigationBar)
             .background(Color.background)
         }
     }

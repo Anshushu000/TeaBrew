@@ -11,6 +11,8 @@ import Foundation
 //MARK: - Extension Date
 extension Date{
     /// Transform Date to String, convert to the form you want
+    /// - Parameter format: Receives the date format you want
+    /// - Returns: Return Date in String
     func toString(format: String) -> String{
         let dateFormatter = DateFormatter()
         dateFormatter.dateFormat = format
@@ -21,7 +23,7 @@ extension Date{
 
 //MARK: - Extension Calendar
 extension Calendar{
-    ///List the hour of a day
+    /// List the hour of a day
     var hourOfDay:[Date]{
         let startTime = self.startOfDay(for: Date()) //Returns the first moment of a given Date
         var hours: [Date] = []
@@ -34,15 +36,21 @@ extension Calendar{
     }
 }
 
-// MARK: - String Teme 
-//String Time of form 00:00
+// MARK: - String Time
+
+/// String Time of form "00:00"
+/// - Parameter seconds: Receives secondes in Int format
+/// - Returns: Return time in String format "00:00"
 func timeString(from seconds: Int) -> String{
     let minutes = seconds / 60
     let seconds = seconds % 60
     return String(format: "%02d:%02d", minutes, seconds)
 }
 
-//String time of form min
+
+/// String time of form "00min"
+/// - Parameter seconds: Receives secondes in Int format
+/// - Returns: Return time in String format "00min"
 func minuteString(from seconds: Int) -> String{
     let minutes = seconds / 60
     return String(format: "%02dmin", minutes)

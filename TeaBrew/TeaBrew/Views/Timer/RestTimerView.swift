@@ -6,13 +6,13 @@
 //
 
 import SwiftUI
-//MARK: - Rest Timer View
+/// Rest Timer View
 struct RestTimerView: View {
     @State var selectedStudyTime: Double = 60
     @State var studyTime: Double = 60
     @State var selectedRestTime: Double = 10
     @State var restTime: Double = 10
-    // timer with 1 seconds
+    /// timer with 1 seconds
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     @State var isStart = false
     @State private var showingEditTimeSheet: Bool = false

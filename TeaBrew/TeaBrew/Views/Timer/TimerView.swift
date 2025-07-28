@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-//MARK: - Timer View
+/// Timer View
 struct TimerView: View {
     @State var index = 0
 //    @AppStorage("coins") var coins = 0

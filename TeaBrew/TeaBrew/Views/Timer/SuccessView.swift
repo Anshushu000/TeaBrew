@@ -6,7 +6,8 @@
 //
 
 import SwiftUI
-//MARK: - Success View
+
+/// Success View
 struct SuccessView: View {
     var body: some View {
             VStack{

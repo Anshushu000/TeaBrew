@@ -7,14 +7,17 @@
 
 import SwiftUI
 
-//MARK: - Time Line View
+/// Time Line View
+///
+///Filter to same day and hour
+/// - If it is empty after filtering, display the line, if not, list schedule component
 struct TimeLine: View {
     @ObservedObject var viewModel = CoredataViewModel()
     
     var time: Date
     var selectdate: Date
     
-    //filter to same day and hour
+    /// filter to same day and hour
     var filter:[Schedule]{
         viewModel.schedules.filter {
             time.toString(format: "h a") == $0.date!.toString(format: "h a") &&
@@ -28,7 +31,6 @@ struct TimeLine: View {
                 .foregroundStyle(.text2)
                 .padding()
             
-            //If it is empty sfter filtering, display the line, if not, list schedule component
             if filter.isEmpty{
                 Rectangle()
                     .frame(width: 270, height:2)

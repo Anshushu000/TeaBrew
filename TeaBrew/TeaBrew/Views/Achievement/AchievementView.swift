@@ -7,9 +7,11 @@
 
 import SwiftUI
 
-// MARK: - Achievement View
+/// Achievement View
+///
+/// This View dasplay two Navigation Link, Connecting ``ShoppingView`` and ``TimerLineView``
 struct AchievementView: View {
-    
+    /// same view model (coins)
     @ObservedObject var viewModel: CoredataViewModel
     
     var body: some View {
@@ -27,7 +29,7 @@ struct AchievementView: View {
                         
                         Spacer()
                         
-                        NavigationLink(destination: TimerLineView(coredataModel: viewModel), //same view model (coins)
+                        NavigationLink(destination: TimerLineView(coredataModel: viewModel),
                                        label: {
                             Image(systemName: "chevron.right")
                                 .foregroundStyle(.text2)
@@ -51,6 +53,7 @@ struct AchievementView: View {
                             .font(.title2)
                             .padding()
                         Spacer()
+                        
                         NavigationLink(destination: ShoppingView(viewModel: viewModel), label: {
                             Image(systemName: "chevron.right")
                                 .foregroundStyle(.text2)

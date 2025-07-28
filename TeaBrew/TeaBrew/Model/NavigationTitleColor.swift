@@ -7,7 +7,8 @@
 
 import SwiftUI
 
-//MARK: - Change Navigation Title Color 
+
+/// Change Navigation Title Color
 struct NavigationTitleColor{
     var color : Color = .text1
     

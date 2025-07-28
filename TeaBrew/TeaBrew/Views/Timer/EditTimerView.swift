@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-//MARK: Edit Timer View
+/// Edit Timer View
 struct EditTimerView: View {
     
     @State var studyTime: Double = 1200

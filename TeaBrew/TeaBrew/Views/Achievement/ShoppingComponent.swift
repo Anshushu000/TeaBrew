@@ -7,19 +7,17 @@
 
 import SwiftUI
 
-//MARK: - Shopping Component
+/// Shopping Component
 struct ShoppingComponent: View {
     @State var isUnlocked: Bool
     var teaName: String
     var value: Int16
     
     var body: some View {
-        
         ZStack{
             RoundedRectangle(cornerRadius: 10)
                 .frame(width: 350, height: 100)
                 .foregroundStyle( isUnlocked ? .leaf : .cinza)
-            
             
             HStack{
                 Image(systemName: "leaf")

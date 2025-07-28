@@ -6,20 +6,25 @@
 //
 
 import SwiftUI
-//MARK: - Edit Schedule View
+
+/// Edit Schedule View
+///
+/// Display schedule saved, and update them
 struct EditScheduleView: View {
     
     @Environment(\.dismiss) var dismiss
     @ObservedObject public var schedule: Schedule
     @ObservedObject var viewModel = CoredataViewModel()
     
-    // Schedule Atributes 
+    /// Schedule Atributes
     @State var title: String
     @State var desc: String
     @State private var date = Date()
     @State var duration: Int16
     @State var selectcolor : String = "tea1"
     
+    /// Init the shcedule with self value in `Coredata`
+    /// - Parameter schedule: selected ``schedule``
     init(schedule: Schedule) {
         self.schedule = schedule
         
@@ -30,6 +35,7 @@ struct EditScheduleView: View {
         self.selectcolor = schedule.color ?? "tea1"
     }
     
+    /// Color  in ``MyColores``
     @State var mycolor: MyColores = MyColores()
     
     var body: some View {
@@ -88,7 +94,6 @@ struct EditScheduleView: View {
                                 Circle()
                                     .foregroundStyle(Color(i.collor).opacity(0.5))
                                     .frame(width: 45)
-                                ///Display selected color
                                     .overlay(
                                         Circle()
                                             .stroke(
