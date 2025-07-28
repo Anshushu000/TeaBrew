@@ -17,8 +17,8 @@ struct StudyTimeView: View {
     
     @ObservedObject var viewModel: CoredataViewModel
     
-    @State var selectedStudyTime: Double = 60
-    @State var studyTime: Double = 60
+    @State var selectedStudyTime: Double = 10
+    @State var studyTime: Double = 10
     @State var selectedRestTime: Double = 10
     @State var restTime: Double = 10
     
@@ -27,6 +27,7 @@ struct StudyTimeView: View {
     @State private var showingEditTimeSheet: Bool = false
     @State private var isSuccess: Bool = false
     @State private var isFailure: Bool = false
+    @State private var isNotCancel: Bool = false
     
 
 
@@ -103,21 +104,25 @@ struct StudyTimeView: View {
                     if isStart{
                         isFailure.toggle()
                         isStart.toggle()
+                        isNotCancel.toggle()
                         studyTime = selectedStudyTime
                         //save failure pomodoro
                         viewModel.createPomodoro(time: selectedStudyTime, timeDate: Date.now, isDone: false)
                     }else{
                         isStart.toggle()
-                        let content = UNMutableNotificationContent()
-                        content.title = "Study Time Ended!"
-                        content.subtitle = "It's time to break"
-                        content.sound = UNNotificationSound.default
-                        
-                        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: selectedStudyTime, repeats: false)
-                        
-                        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
-                        
-                        UNUserNotificationCenter.current().add(request)
+                        isNotCancel.toggle()
+                        if isNotCancel{
+                            let content = UNMutableNotificationContent()
+                            content.title = "Study Time Ended!"
+                            content.subtitle = "It's time to break"
+                            content.sound = UNNotificationSound.default
+                            
+                            let trigger = UNTimeIntervalNotificationTrigger(timeInterval: selectedStudyTime, repeats: false)
+                            
+                            let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
+                            
+                            UNUserNotificationCenter.current().add(request)
+                        }
                     }
                 }, label: {
                     Text( isStart ? "Cancel" : "Start")

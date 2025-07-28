@@ -11,7 +11,7 @@ import SwiftUI
 ///
 ///Filter to same day and hour
 /// - If it is empty after filtering, display the line, if not, list schedule component
-struct TimeLine: View {
+struct ScheduleTimeLine: View {
     @ObservedObject var viewModel = CoredataViewModel()
     
     var time: Date

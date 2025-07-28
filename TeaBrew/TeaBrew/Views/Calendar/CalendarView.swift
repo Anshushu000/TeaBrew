@@ -42,7 +42,7 @@ struct CalendarView: View {
                 
                 List(hours, id: \.self){
                     time in
-                    TimeLine(time:time, selectdate: selectDate)
+                    ScheduleTimeLine(time:time, selectdate: selectDate)
                         .listRowBackground(Color.background)
                 }
                 .scrollContentBackground(.hidden)
