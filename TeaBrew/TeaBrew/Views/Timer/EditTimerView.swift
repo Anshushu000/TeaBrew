@@ -65,6 +65,7 @@ struct EditTimerView: View {
                 
                 Spacer()
             }
+            .foregroundStyle(.text1)
             .padding()
             .background(Color.background)
             .navigationTitle("Time")

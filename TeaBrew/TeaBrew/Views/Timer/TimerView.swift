@@ -12,6 +12,9 @@ struct TimerView: View {
     @State var index = 0
 //    @AppStorage("coins") var coins = 0
     
+    @State var selectedStudyTime: Double = 120
+    @State var selectedRestTime: Double = 20
+    @State private var showingEditTimeSheet: Bool = false
     @ObservedObject var viewModel: CoredataViewModel
     
     var body: some View {
@@ -63,20 +66,43 @@ struct TimerView: View {
                 .background(Color.black.opacity(0.1))
                 .clipShape(Capsule())
                 .padding(.vertical)
-                
-//                Picker("tabs", selection: $index){
-//                    Text("Study Time").tag(0)
-//                    Text("Rest Time").tag(1)
-//                }
-//                .pickerStyle(.segmented)
-//                .frame(width: 300)
-                
+                    
                 if index == 0{
-                    StudyTimeView(viewModel: viewModel)
-                        .padding()
+                    VStack{
+                        StudyTimeView(viewModel: viewModel, selectedStudyTime: $selectedStudyTime, selectedRestTime: $selectedRestTime)
+                            .padding()
+                        
+                        HStack{
+                            Text("Edit your timer")
+                            Image(systemName: "pencil")
+                        }
+                        .foregroundStyle(.accent)
+                        .onTapGesture {
+                            showingEditTimeSheet.toggle()
+                        }
+                    }
+                    .sheet(isPresented: $showingEditTimeSheet){
+                        EditTimerView(selectedStudyTime: $selectedStudyTime, selectedRestTime: $selectedRestTime)
+                    }
+                    
                 } else{
-                    RestTimerView()
-                        .padding()
+                    VStack{
+                        RestTimerView(selectedStudyTime: $selectedStudyTime, selectedRestTime: $selectedRestTime)
+                            .padding()
+                        HStack{
+                            Text("Edit your timer")
+                            Image(systemName: "pencil")
+                        }
+                        .foregroundStyle(.accent)
+                        .onTapGesture {
+                            showingEditTimeSheet.toggle()
+                        }
+                    }
+                    .sheet(isPresented: $showingEditTimeSheet){
+                        EditTimerView(selectedStudyTime: $selectedStudyTime, selectedRestTime: $selectedRestTime)
+                        
+                    }
+                
                 }
                 Spacer()
             }

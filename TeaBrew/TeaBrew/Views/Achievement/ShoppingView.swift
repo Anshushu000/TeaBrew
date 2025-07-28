@@ -37,26 +37,33 @@ struct ShoppingView: View {
                 //Teas products
                 ShoppingComponent(isUnlocked: viewModel.tea!.greenTea, teaName: "Green Tea", value: 0)
 
-                Button(action: {
-                    if viewModel.coins?.coins ?? 0 > blackTeaValue{
-                        let leafCoins = (viewModel.coins!.coins) - blackTeaValue
-                        viewModel.updateCoins(coins: viewModel.coins!, coinsValue: leafCoins)
-                        viewModel.updateBlackTea(tea: viewModel.tea!, blackTea: true)
-                    }
-                }, label: {
+                if viewModel.tea!.blackTea{
                     ShoppingComponent(isUnlocked: viewModel.tea!.blackTea, teaName: "Black Tea", value: blackTeaValue)
-                })
-                
-                Button(action: {
-                    if viewModel.coins?.coins ?? 0 > whiteTeaValue{
-                        let leafCoins = (viewModel.coins!.coins) - whiteTeaValue
-                        viewModel.updateCoins(coins: viewModel.coins!, coinsValue: leafCoins)
-                        viewModel.updateWhiteTea(tea: viewModel.tea!, whiteTea: true)
-                    }
-                }, label: {
+                } else{
+                    Button(action: {
+                        if viewModel.coins?.coins ?? 0 > blackTeaValue{
+                            let leafCoins = (viewModel.coins!.coins) - blackTeaValue
+                            viewModel.updateCoins(coins: viewModel.coins!, coinsValue: leafCoins)
+                            viewModel.updateBlackTea(tea: viewModel.tea!, blackTea: true)
+                        }
+                    }, label: {
+                        ShoppingComponent(isUnlocked: viewModel.tea!.blackTea, teaName: "Black Tea", value: blackTeaValue)
+                    })
+                }
+               
+                if viewModel.tea!.whiteTea {
                     ShoppingComponent(isUnlocked: viewModel.tea!.whiteTea, teaName: "White Tea", value: whiteTeaValue)
-                })
-                
+                } else{
+                    Button(action: {
+                        if viewModel.coins?.coins ?? 0 > whiteTeaValue{
+                            let leafCoins = (viewModel.coins!.coins) - whiteTeaValue
+                            viewModel.updateCoins(coins: viewModel.coins!, coinsValue: leafCoins)
+                            viewModel.updateWhiteTea(tea: viewModel.tea!, whiteTea: true)
+                        }
+                    }, label: {
+                        ShoppingComponent(isUnlocked: viewModel.tea!.whiteTea, teaName: "White Tea", value: whiteTeaValue)
+                    })
+                }
                 
                 Spacer()
                 

@@ -17,14 +17,14 @@ struct StudyTimeView: View {
     
     @ObservedObject var viewModel: CoredataViewModel
     
-    @State var selectedStudyTime: Double = 10
-    @State var studyTime: Double = 10
-    @State var selectedRestTime: Double = 10
+    @Binding var selectedStudyTime: Double
+    @State var studyTime: Double = 60
+    @Binding var selectedRestTime: Double
     @State var restTime: Double = 10
+    @State private var showingEditTimeSheet: Bool = false
     
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     @State var isStart = false
-    @State private var showingEditTimeSheet: Bool = false
     @State private var isSuccess: Bool = false
     @State private var isFailure: Bool = false
     @State private var isNotCancel: Bool = false
@@ -59,7 +59,6 @@ struct StudyTimeView: View {
                 Image("timerTea")
                     .padding()
                 
-                HStack{
                     Text(timeString(from: Int(studyTime)))
                         .foregroundStyle(.text2)
                         .font(.largeTitle)
@@ -88,18 +87,7 @@ struct StudyTimeView: View {
                                 studyTime = selectedStudyTime
                             }
                         }
-                        .padding(.leading)
-                    
-                    Image(systemName: "pencil")
-                        .font(.largeTitle)
-                        .foregroundStyle(.text2)
-                    
-                }
-                .onTapGesture {
-                    showingEditTimeSheet.toggle()
-                }
-                .padding()
-                
+
                 Button(action: {
                     if isStart{
                         isFailure.toggle()
@@ -138,9 +126,6 @@ struct StudyTimeView: View {
                 })
                 
             }
-            .sheet(isPresented: $showingEditTimeSheet){
-                EditTimerView(selectedStudyTime: $selectedStudyTime, selectedRestTime: $selectedRestTime)
-            }
             .onAppear(){
                 
                 viewModel.getCoins()
@@ -153,7 +138,6 @@ struct StudyTimeView: View {
                         print(error.localizedDescription)
                     }
                 }
-                
             }
             
         }

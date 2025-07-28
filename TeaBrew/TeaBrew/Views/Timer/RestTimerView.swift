@@ -8,9 +8,9 @@
 import SwiftUI
 /// Rest Timer View
 struct RestTimerView: View {
-    @State var selectedStudyTime: Double = 60
+    @Binding var selectedStudyTime: Double
     @State var studyTime: Double = 60
-    @State var selectedRestTime: Double = 10
+    @Binding var selectedRestTime: Double
     @State var restTime: Double = 10
     /// timer with 1 seconds
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
@@ -22,7 +22,6 @@ struct RestTimerView: View {
             Image("timerTea")
                 .padding()
             
-            HStack{
                 Text(timeString(from: Int(restTime)))
                     .foregroundStyle(.text2)
                     .font(.largeTitle)
@@ -41,19 +40,8 @@ struct RestTimerView: View {
                             restTime = selectedRestTime
                         }
                     }
-                    .padding(.leading)
-                
-                Image(systemName: "pencil")
-                    .foregroundStyle(.text2)
 
-                    .font(.largeTitle)
-            }
-            .onTapGesture {
-                showingEditTimeSheet.toggle()
-            }
-            .padding()
             
-            //TODO: - Notification Cancel
             Button(action: {
                 if isStart{
                     isStart.toggle()
@@ -87,10 +75,7 @@ struct RestTimerView: View {
             })
             
         }
-        .sheet(isPresented: $showingEditTimeSheet){
-            //Binding Atributes Connected
-            EditTimerView(selectedStudyTime: $selectedStudyTime, selectedRestTime: $selectedRestTime)
-        }
+
         .onAppear(){
             //Notification Authorization
             UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]){
@@ -107,6 +92,6 @@ struct RestTimerView: View {
 }
 
 
-#Preview {
-    RestTimerView()
-}
+//#Preview {
+//    RestTimerView()
+//}

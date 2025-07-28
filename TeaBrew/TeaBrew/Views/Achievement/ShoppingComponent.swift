@@ -50,6 +50,7 @@ struct ShoppingComponent: View {
             }
             .padding()
         }
+        .padding()
     }
 }
 
