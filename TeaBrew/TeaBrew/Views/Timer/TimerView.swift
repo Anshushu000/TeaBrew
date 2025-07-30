@@ -77,6 +77,7 @@ struct TimerView: View {
                             .padding()
                     }
                     
+                    //Edit Timer
                     HStack{
                         Text("Edit your timer")
                         Image(systemName: "pencil")

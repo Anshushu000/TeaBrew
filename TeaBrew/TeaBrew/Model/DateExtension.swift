@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import UserNotifications
 
 
 //MARK: - Extension Date
@@ -56,6 +57,12 @@ func minuteString(from seconds: Int) -> String{
     return String(format: "%02dmin", minutes)
 }
 
+
+public func removeNotification() {
+        UNUserNotificationCenter.current().removeAllDeliveredNotifications()
+        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        
+    }
 
 
 

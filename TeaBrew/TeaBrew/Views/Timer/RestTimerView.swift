@@ -13,7 +13,7 @@ struct RestTimerView: View {
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     @State private var isStart = false
     @State private var showingEditTimeSheet: Bool = false
-    @State private var isNotCancel: Bool = false
+    @State private var isCancel: Bool = false
     
     @Binding var selectedTea: Int
     @Binding var selectedRestTime: Double
@@ -54,12 +54,13 @@ struct RestTimerView: View {
             Button(action: {
                 if isStart{
                     isStart.toggle()
-                    isNotCancel.toggle()
+                    isCancel.toggle()
                     restTime = selectedRestTime
                 }else{
                     isStart.toggle()
-                    isNotCancel.toggle()
-                    if isNotCancel{
+                    
+                    if !isCancel{
+                        isCancel.toggle()
                         // Notification Content
                         let content = UNMutableNotificationContent()
                         content.title = "Break Time Ended!"

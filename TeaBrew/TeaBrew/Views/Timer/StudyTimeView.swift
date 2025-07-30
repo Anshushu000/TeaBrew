@@ -26,7 +26,7 @@ struct StudyTimeView: View {
     @State var isStart = false
     @State private var isSuccess: Bool = false
     @State private var isFailure: Bool = false
-    @State private var isNotCancel: Bool = false
+    
 
     var body: some View {
         if isSuccess{
@@ -78,6 +78,7 @@ struct StudyTimeView: View {
                                     if (viewModel.coins == nil){
                                         viewModel.createCoins(coinsValue: Int16(selectedStudyTime/60))
                                     }else{
+                                        ///Count new coins value
                                         let leafCoins = (viewModel.coins!.coins) + Int16(selectedStudyTime/60)
                                         
                                         viewModel.updateCoins(coins: viewModel.coins!, coinsValue: leafCoins)
@@ -96,14 +97,13 @@ struct StudyTimeView: View {
                     if isStart{
                         isFailure.toggle()
                         isStart.toggle()
-                        isNotCancel.toggle()
+                        removeNotification()
                         studyTime = selectedStudyTime
                         //save failure pomodoro
                         viewModel.createPomodoro(time: selectedStudyTime, timeDate: Date.now, isDone: false)
                     }else{
                         isStart.toggle()
-                        isNotCancel.toggle()
-                        if isNotCancel{
+                        //Notification
                             let content = UNMutableNotificationContent()
                             content.title = "Study Time Ended!"
                             content.subtitle = "It's time to break"
@@ -114,7 +114,7 @@ struct StudyTimeView: View {
                             let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
                             
                             UNUserNotificationCenter.current().add(request)
-                        }
+                        
                     }
                 }, label: {
                     Text( isStart ? "Cancel" : "Start")
@@ -146,6 +146,7 @@ struct StudyTimeView: View {
             
         }
     }
+    
 }
 
 //#Preview {

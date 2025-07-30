@@ -62,7 +62,7 @@ struct EditTimerView: View {
                 .padding(.horizontal)
                 .padding(.top)
                 
-                    
+                //Picker to select tea
                 HStack{
                     Text("Select Tea:")
                         .font(.largeTitle)
