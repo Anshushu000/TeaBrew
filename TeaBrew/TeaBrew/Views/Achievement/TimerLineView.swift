@@ -48,7 +48,8 @@ struct TimerLineView: View {
                 }
                 .scrollContentBackground(.hidden)
                 .refreshable {
-                    
+                    viewModel.getCoins()
+                    viewModel.getPomodoro()
                 }
             }
             .onAppear(){
