@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct ContentView: View {
-
+    
     var coreDataViewModel = CoredataViewModel()
     let navigationTitleColor = NavigationTitleColor()
     
@@ -18,29 +18,38 @@ struct ContentView: View {
         coreDataViewModel.getTea()
         if coreDataViewModel.coins == nil {
             coreDataViewModel.createCoins(coinsValue: 0)
-        }else if coreDataViewModel.tea == nil {
+        }
+        
+        if coreDataViewModel.tea == nil {
             coreDataViewModel.createTea(greenTea: true, blackTea: false, whiteTea: false)
         }
+        
+        UITabBar.appearance().backgroundColor = .text1
     }
     
     var body: some View {
         TabView{
-            TimerView(viewModel: coreDataViewModel)
-                .tabItem{
-                    Label("Timer", systemImage: "leaf.fill")
-                }
-                .toolbarBackground(.text1, for: .tabBar)
-            CalendarView()
-                .tabItem{
-                    Label("Calendar", systemImage: "laurel.trailing")
-                }
-                .toolbarBackground(.clear, for: .tabBar)
-            
-            AchievementView(viewModel: coreDataViewModel)
-                .tabItem{
-                    Label("Achievement", systemImage: "tree.fill")
-                }
-                .toolbarBackground(.text1, for: .tabBar)
+            Group{
+                TimerView(viewModel: coreDataViewModel)
+                    .tabItem{
+                        Label("Timer", systemImage: "leaf.fill")
+                    }
+                
+                CalendarView()
+                    .tabItem{
+                        Label("Calendar", systemImage: "laurel.trailing")
+                    }
+
+                
+                AchievementView(viewModel: coreDataViewModel)
+                    .tabItem{
+                        Label("Achievement", systemImage: "tree.fill")
+                    }
+            }
+            .toolbar(.visible, for: .tabBar)
+            .toolbarBackground(
+                Color.text1,
+                for: .tabBar)
         }
     }
 }

@@ -70,6 +70,8 @@ struct EditScheduleView: View {
                         .listRowBackground(Color.formcolor)
                         .listRowSeparatorTint(Color.text2)
                     
+                    
+                    
                     HStack{
                         Text("Duration:")
                             .foregroundStyle(.text2)

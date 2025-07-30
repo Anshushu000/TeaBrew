@@ -33,7 +33,7 @@ struct ScheduleTimeLine: View {
             
             if filter.isEmpty{
                 Rectangle()
-                    .frame(width: 270, height:2)
+                    .frame(width: 260, height:2)
                     .foregroundStyle(.text2)
             }else{
                 VStack{

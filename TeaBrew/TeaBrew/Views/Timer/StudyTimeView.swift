@@ -17,19 +17,16 @@ struct StudyTimeView: View {
     
     @ObservedObject var viewModel: CoredataViewModel
     
+    @Binding var selectedTea: Int
     @Binding var selectedStudyTime: Double
-    @State var studyTime: Double = 60
-    @Binding var selectedRestTime: Double
-    @State var restTime: Double = 10
+    @State var studyTime: Double = 600
     @State private var showingEditTimeSheet: Bool = false
-    
+
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     @State var isStart = false
     @State private var isSuccess: Bool = false
     @State private var isFailure: Bool = false
     @State private var isNotCancel: Bool = false
-    
-
 
     var body: some View {
         if isSuccess{
@@ -53,12 +50,19 @@ struct StudyTimeView: View {
                 })
             }
             .frame(width: UIScreen.main.bounds.width, height: UIScreen.main.bounds.height)
-            .background(Color.gray)
+            .background(Color.failure)
         }else{
             VStack{
-                Image("timerTea")
-                    .padding()
-                
+                if selectedTea == 0{
+                    Image("timerTea")
+                        .padding()
+                }else if selectedTea == 1{
+                    Image("blackTea")
+                        .padding()
+                }else{
+                    Image("whiteTea")
+                        .padding()
+                }
                     Text(timeString(from: Int(studyTime)))
                         .foregroundStyle(.text2)
                         .font(.largeTitle)

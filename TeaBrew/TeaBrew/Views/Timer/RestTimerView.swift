@@ -8,19 +8,28 @@
 import SwiftUI
 /// Rest Timer View
 struct RestTimerView: View {
-    @Binding var selectedStudyTime: Double
-    @State var studyTime: Double = 60
-    @Binding var selectedRestTime: Double
-    @State var restTime: Double = 10
+    @State private var restTime: Double = 300
     /// timer with 1 seconds
-    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
-    @State var isStart = false
+    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    @State private var isStart = false
     @State private var showingEditTimeSheet: Bool = false
+    @State private var isNotCancel: Bool = false
+    
+    @Binding var selectedTea: Int
+    @Binding var selectedRestTime: Double
     
     var body: some View {
         VStack{
-            Image("timerTea")
-                .padding()
+            if selectedTea == 0{
+                Image("timerTea")
+                    .padding()
+            }else if selectedTea == 1{
+                Image("blackTea")
+                    .padding()
+            }else{
+                Image("whiteTea")
+                    .padding()
+            }
             
                 Text(timeString(from: Int(restTime)))
                     .foregroundStyle(.text2)
@@ -45,22 +54,26 @@ struct RestTimerView: View {
             Button(action: {
                 if isStart{
                     isStart.toggle()
+                    isNotCancel.toggle()
                     restTime = selectedRestTime
                 }else{
                     isStart.toggle()
-                    // Notification Content
-                    let content = UNMutableNotificationContent()
-                    content.title = "Break Time Ended!"
-                    content.subtitle = "It's time to study"
-                    content.sound = UNNotificationSound.default
-                    
-                    // Notification interval trigger
-                    let trigger = UNTimeIntervalNotificationTrigger(timeInterval: selectedRestTime, repeats: false)
-                    
-                    //Notification Request
-                    let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
-                    
-                    UNUserNotificationCenter.current().add(request)
+                    isNotCancel.toggle()
+                    if isNotCancel{
+                        // Notification Content
+                        let content = UNMutableNotificationContent()
+                        content.title = "Break Time Ended!"
+                        content.subtitle = "It's time to study"
+                        content.sound = UNNotificationSound.default
+                        
+                        // Notification interval trigger
+                        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: selectedRestTime, repeats: false)
+                        
+                        //Notification Request
+                        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
+                        
+                        UNUserNotificationCenter.current().add(request)
+                    }
                 }
             }, label: {
                 Text( isStart ? "Cancel" : "Start")

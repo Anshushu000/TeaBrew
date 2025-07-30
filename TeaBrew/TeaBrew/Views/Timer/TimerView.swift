@@ -10,10 +10,9 @@ import SwiftUI
 /// Timer View
 struct TimerView: View {
     @State var index = 0
-//    @AppStorage("coins") var coins = 0
-    
-    @State var selectedStudyTime: Double = 120
-    @State var selectedRestTime: Double = 20
+    @State var selectedStudyTime: Double = 600
+    @State var selectedRestTime: Double = 300
+    @State var selectedTea = 0
     @State private var showingEditTimeSheet: Bool = false
     @ObservedObject var viewModel: CoredataViewModel
     
@@ -66,54 +65,45 @@ struct TimerView: View {
                 .background(Color.black.opacity(0.1))
                 .clipShape(Capsule())
                 .padding(.vertical)
-                    
-                if index == 0{
-                    VStack{
-                        StudyTimeView(viewModel: viewModel, selectedStudyTime: $selectedStudyTime, selectedRestTime: $selectedRestTime)
-                            .padding()
-                        
-                        HStack{
-                            Text("Edit your timer")
-                            Image(systemName: "pencil")
-                        }
-                        .foregroundStyle(.accent)
-                        .onTapGesture {
-                            showingEditTimeSheet.toggle()
-                        }
-                    }
-                    .sheet(isPresented: $showingEditTimeSheet){
-                        EditTimerView(selectedStudyTime: $selectedStudyTime, selectedRestTime: $selectedRestTime)
-                    }
-                    
-                } else{
-                    VStack{
-                        RestTimerView(selectedStudyTime: $selectedStudyTime, selectedRestTime: $selectedRestTime)
-                            .padding()
-                        HStack{
-                            Text("Edit your timer")
-                            Image(systemName: "pencil")
-                        }
-                        .foregroundStyle(.accent)
-                        .onTapGesture {
-                            showingEditTimeSheet.toggle()
-                        }
-                    }
-                    .sheet(isPresented: $showingEditTimeSheet){
-                        EditTimerView(selectedStudyTime: $selectedStudyTime, selectedRestTime: $selectedRestTime)
-                        
-                    }
                 
+                
+                VStack{
+                    if index == 0{
+                        StudyTimeView(viewModel: viewModel, selectedTea: $selectedTea, selectedStudyTime: $selectedStudyTime)
+                            .padding()
+                        
+                    } else{
+                        RestTimerView(selectedTea: $selectedTea, selectedRestTime: $selectedRestTime)
+                            .padding()
+                    }
+                    
+                    HStack{
+                        Text("Edit your timer")
+                        Image(systemName: "pencil")
+                    }
+                    .foregroundStyle(.accent)
+                    .onTapGesture {
+                        showingEditTimeSheet.toggle()
+                    }
                 }
+                .sheet(isPresented: $showingEditTimeSheet){
+                    EditTimerView(viewModel: viewModel, selectedStudyTime: $selectedStudyTime, selectedRestTime: $selectedRestTime, selectedTea: $selectedTea)
+                }
+                
                 Spacer()
+                
+                
             }
             .navigationTitle("Timer")
             .background(Color.background)
             .onAppear(){
                 viewModel.getCoins()
             }
-
         }
+        
     }
+    
+    
 }
 
 

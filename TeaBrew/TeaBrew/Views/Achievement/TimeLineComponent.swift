@@ -18,18 +18,18 @@ struct TimeLineComponent: View {
         ZStack{
             RoundedRectangle(cornerRadius: 10)
                 .frame(width: 350, height: 100)
-                .foregroundStyle( pomodoro.isDone ? .leaf : .cinza)
+                .foregroundStyle( pomodoro.isDone ? .leaf : .failure)
             
             HStack{
                 VStack(alignment: .leading){
                     Text(pomodoro.timeDate?.formatted(date: .long, time: .omitted) ?? "")
                         .font(.title)
                         .padding(.bottom, 0.5)
-                        .foregroundStyle(.text2)
+                        .foregroundStyle(.text1)
 
                     Text(minuteString(from: Int(pomodoro.time)))
                         .padding(.top, 0.5)
-                        .foregroundStyle(.text2)
+                        .foregroundStyle(.text1)
                 }
                 .padding(.trailing, 40)
                 

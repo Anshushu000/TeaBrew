@@ -74,6 +74,7 @@ class CoredataViewModel: ObservableObject{
     func createTea(greenTea: Bool, blackTea: Bool, whiteTea: Bool){
         let result = CoreDataModel.shared.createTea(greenTea: greenTea, blackTea: blackTea, whiteTea: whiteTea)
         self.tea = result
+        print("Created Tea")
     }
 
     public func updateBlackTea(tea: Tea, blackTea: Bool){

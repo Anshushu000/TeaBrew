@@ -47,12 +47,14 @@ struct TimerLineView: View {
                         }
                 }
                 .scrollContentBackground(.hidden)
+                .refreshable {
+                    
+                }
             }
             .onAppear(){
                 viewModel.getPomodoro()
             }
             .navigationTitle("Time Line")
-//            .toolbarBackgroundVisibility(.hidden, for: .navigationBar)
             .background(Color.background)
         }
     }

@@ -16,6 +16,9 @@ struct NavigationTitleColor{
         UINavigationBar.appearance().largeTitleTextAttributes = [.foregroundColor: UIColor.text1]
         UINavigationBar.appearance().titleTextAttributes = [.foregroundColor: UIColor.text1]
     }
+    
 }
+
+
 
 

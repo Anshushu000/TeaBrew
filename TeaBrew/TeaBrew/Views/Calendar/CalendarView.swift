@@ -28,6 +28,9 @@ struct CalendarView: View {
                     DatePicker("Select Date:", selection: $selectDate, displayedComponents: [.date])
                         .padding(.bottom)
                         .foregroundStyle(.text2)
+                        .colorInvert()
+                        .colorMultiply(Color.accentColor)
+                            
 
                     HStack{
                         Text("Today:")
