@@ -23,7 +23,7 @@ struct ContentView: View {
         if coreDataViewModel.tea == nil {
             coreDataViewModel.createTea(greenTea: true, blackTea: false, whiteTea: false)
         }
-        
+        /// TabBar background color
         UITabBar.appearance().backgroundColor = .text1
     }
     
@@ -46,6 +46,7 @@ struct ContentView: View {
                         Label("Achievement", systemImage: "tree.fill")
                     }
             }
+            /// TabBar background color
             .toolbar(.visible, for: .tabBar)
             .toolbarBackground(
                 Color.text1,

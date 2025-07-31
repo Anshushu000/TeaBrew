@@ -19,14 +19,14 @@ struct StudyTimeView: View {
     
     @Binding var selectedTea: Int
     @Binding var selectedStudyTime: Double
+    
     @State var studyTime: Double = 600
     @State private var showingEditTimeSheet: Bool = false
-    
-    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     @State var isStart = false
     @State private var isSuccess: Bool = false
     @State private var isFailure: Bool = false
-    
+    let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+
     
     var body: some View {
         if isSuccess{
@@ -126,12 +126,10 @@ struct StudyTimeView: View {
                                 .frame(width: 150, height: 50)
                                 .foregroundStyle( isStart ? .tea1 : .text1)
                         )
-                    
                 })
                 
             }
             .onAppear(){
-                
                 viewModel.getCoins()
                 
                 UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]){

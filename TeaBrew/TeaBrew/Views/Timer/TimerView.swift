@@ -92,8 +92,6 @@ struct TimerView: View {
                 }
                 
                 Spacer()
-                
-                
             }
             .navigationTitle("Timer")
             .background(Color.background)

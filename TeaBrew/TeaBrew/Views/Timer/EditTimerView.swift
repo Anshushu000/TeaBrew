@@ -18,13 +18,11 @@ struct EditTimerView: View {
     @State var restTime: Double = 300
     @State var teas = 0
     
-    
     //Binding Atributes
     @Binding var selectedStudyTime: Double
     @Binding var selectedRestTime: Double
     @Binding var selectedTea: Int
-    
-    
+
     var body: some View {
         NavigationStack {
             VStack(alignment: .leading){
@@ -68,6 +66,7 @@ struct EditTimerView: View {
                         .font(.largeTitle)
                     
                     Picker("", selection: $teas) {
+                        ///if viewModel.tea is true, display in screen
                         if viewModel.tea!.greenTea {
                             Text("Green Tea").tag(0)
                                 .bold()
@@ -88,9 +87,6 @@ struct EditTimerView: View {
                     }
                     .pickerStyle(WheelPickerStyle())
                 }
-                
-                
-                
                 Spacer()
             }
             .foregroundStyle(.text1)

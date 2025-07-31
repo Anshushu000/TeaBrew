@@ -37,6 +37,7 @@ struct ShoppingView: View {
                 //Teas products
                 ShoppingComponent(isUnlocked: viewModel.tea?.greenTea ?? true, teaName: "Green Tea", value: 0)
                 
+                
                 if viewModel.tea!.blackTea{
                     ShoppingComponent(isUnlocked: viewModel.tea!.blackTea, teaName: "Black Tea", value: blackTeaValue)
                 } else{

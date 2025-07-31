@@ -8,12 +8,14 @@
 import SwiftUI
 /// Rest Timer View
 struct RestTimerView: View {
+    
     @State private var restTime: Double = 300
     /// timer with 1 seconds
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     @State private var isStart = false
     @State private var showingEditTimeSheet: Bool = false
     
+    //Binding Atributes
     @Binding var selectedTea: Int
     @Binding var selectedRestTime: Double
     
@@ -54,9 +56,9 @@ struct RestTimerView: View {
                 if isStart{
                     isStart.toggle()
                     restTime = selectedRestTime
+                    removeNotification()
                 }else{
                     isStart.toggle()
-                    removeNotification()
                     // Notification Content
                     let content = UNMutableNotificationContent()
                     content.title = "Break Time Ended!"
