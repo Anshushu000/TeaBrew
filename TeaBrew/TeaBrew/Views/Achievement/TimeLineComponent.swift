@@ -26,7 +26,7 @@ struct TimeLineComponent: View {
                         .font(.title)
                         .padding(.bottom, 0.5)
                         .foregroundStyle(.text1)
-
+                    
                     Text(minuteString(from: Int(pomodoro.time)))
                         .padding(.top, 0.5)
                         .foregroundStyle(.text1)
@@ -37,7 +37,7 @@ struct TimeLineComponent: View {
                     Image(systemName: pomodoro.isDone ? "cup.and.heat.waves" : "leaf")
                         .font(.largeTitle)
                         .foregroundStyle(.text2)
-
+                    
                     Text( pomodoro.isDone ? "Success" : "Failure")
                         .font(.title2)
                         .foregroundStyle(.text2)

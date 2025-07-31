@@ -11,7 +11,7 @@ import SwiftUI
 struct TimerLineView: View {
     @ObservedObject var viewModel = CoredataViewModel()
     @ObservedObject var coredataModel: CoredataViewModel
-
+    
     var body: some View {
         NavigationStack{
             VStack{
@@ -31,7 +31,7 @@ struct TimerLineView: View {
                 //listed pomodoro component
                 List(viewModel.pomodoro){
                     i in
-                        TimeLineComponent(pomodoro: i)
+                    TimeLineComponent(pomodoro: i)
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
                         .swipeActions {

@@ -67,29 +67,29 @@ struct EditTimerView: View {
                     Text("Select Tea:")
                         .font(.largeTitle)
                     
-                        Picker("", selection: $teas) {
-                            if viewModel.tea!.greenTea {
-                                Text("Green Tea").tag(0)
-                                    .bold()
-                                    .foregroundStyle(.accent)
-                             }
-                            
-                            if viewModel.tea!.blackTea {
-                                Text("Black Tea").tag(1)
-                                    .bold()
-                                    .foregroundStyle(.accent)
-                            }
-                            
-                            if viewModel.tea!.whiteTea {
-                                Text("White Tea").tag(2)
-                                    .bold()
-                                    .foregroundStyle(.accent)
-                            }
+                    Picker("", selection: $teas) {
+                        if viewModel.tea!.greenTea {
+                            Text("Green Tea").tag(0)
+                                .bold()
+                                .foregroundStyle(.accent)
                         }
-                        .pickerStyle(WheelPickerStyle())
+                        
+                        if viewModel.tea!.blackTea {
+                            Text("Black Tea").tag(1)
+                                .bold()
+                                .foregroundStyle(.accent)
+                        }
+                        
+                        if viewModel.tea!.whiteTea {
+                            Text("White Tea").tag(2)
+                                .bold()
+                                .foregroundStyle(.accent)
+                        }
+                    }
+                    .pickerStyle(WheelPickerStyle())
                 }
-
-                    
+                
+                
                 
                 Spacer()
             }

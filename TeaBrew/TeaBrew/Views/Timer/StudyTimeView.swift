@@ -21,13 +21,13 @@ struct StudyTimeView: View {
     @Binding var selectedStudyTime: Double
     @State var studyTime: Double = 600
     @State private var showingEditTimeSheet: Bool = false
-
+    
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     @State var isStart = false
     @State private var isSuccess: Bool = false
     @State private var isFailure: Bool = false
     
-
+    
     var body: some View {
         if isSuccess{
             VStack{
@@ -63,36 +63,36 @@ struct StudyTimeView: View {
                     Image("whiteTea")
                         .padding()
                 }
-                    Text(timeString(from: Int(studyTime)))
-                        .foregroundStyle(.text2)
-                        .font(.largeTitle)
-                        .onReceive(timer) { time in
-                            if isStart{
-                                if studyTime > 0 {
-                                    studyTime -= 1
+                Text(timeString(from: Int(studyTime)))
+                    .foregroundStyle(.text2)
+                    .font(.largeTitle)
+                    .onReceive(timer) { time in
+                        if isStart{
+                            if studyTime > 0 {
+                                studyTime -= 1
+                            }else{
+                                //save success pomodoro
+                                viewModel.createPomodoro(time: selectedStudyTime, timeDate: Date.now, isDone: true)
+                                
+                                //save coins here too
+                                if (viewModel.coins == nil){
+                                    viewModel.createCoins(coinsValue: Int16(selectedStudyTime/60))
                                 }else{
-                                    //save success pomodoro
-                                    viewModel.createPomodoro(time: selectedStudyTime, timeDate: Date.now, isDone: true)
-
-                                    //save coins here too
-                                    if (viewModel.coins == nil){
-                                        viewModel.createCoins(coinsValue: Int16(selectedStudyTime/60))
-                                    }else{
-                                        ///Count new coins value
-                                        let leafCoins = (viewModel.coins!.coins) + Int16(selectedStudyTime/60)
-                                        
-                                        viewModel.updateCoins(coins: viewModel.coins!, coinsValue: leafCoins)
-                                    }
-                                    isSuccess.toggle()
-                                    isStart.toggle()
-                                    studyTime = selectedStudyTime
+                                    ///Count new coins value
+                                    let leafCoins = (viewModel.coins!.coins) + Int16(selectedStudyTime/60)
+                                    
+                                    viewModel.updateCoins(coins: viewModel.coins!, coinsValue: leafCoins)
                                 }
-                            }
-                            else {
+                                isSuccess.toggle()
+                                isStart.toggle()
                                 studyTime = selectedStudyTime
                             }
                         }
-
+                        else {
+                            studyTime = selectedStudyTime
+                        }
+                    }
+                
                 Button(action: {
                     if isStart{
                         isFailure.toggle()
@@ -104,16 +104,16 @@ struct StudyTimeView: View {
                     }else{
                         isStart.toggle()
                         //Notification
-                            let content = UNMutableNotificationContent()
-                            content.title = "Study Time Ended!"
-                            content.subtitle = "It's time to break"
-                            content.sound = UNNotificationSound.default
-                            
-                            let trigger = UNTimeIntervalNotificationTrigger(timeInterval: selectedStudyTime, repeats: false)
-                            
-                            let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
-                            
-                            UNUserNotificationCenter.current().add(request)
+                        let content = UNMutableNotificationContent()
+                        content.title = "Study Time Ended!"
+                        content.subtitle = "It's time to break"
+                        content.sound = UNNotificationSound.default
+                        
+                        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: selectedStudyTime, repeats: false)
+                        
+                        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
+                        
+                        UNUserNotificationCenter.current().add(request)
                         
                     }
                 }, label: {

@@ -59,10 +59,10 @@ func minuteString(from seconds: Int) -> String{
 
 
 public func removeNotification() {
-        UNUserNotificationCenter.current().removeAllDeliveredNotifications()
-        UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
-        
-    }
+    UNUserNotificationCenter.current().removeAllDeliveredNotifications()
+    UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+    
+}
 
 
 
