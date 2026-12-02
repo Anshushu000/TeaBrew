@@ -17,11 +17,11 @@ struct StudyTimeView: View {
     
     @ObservedObject var viewModel: CoredataViewModel
     
-    @Binding var selectedTea: Int
-    @Binding var selectedStudyTime: Double
-    
     /// Shared timer state, so a running session isn't lost when this view is recreated
     @ObservedObject var timerManager: TimerManager
+    
+    @Binding var selectedTea: Int
+    @Binding var selectedStudyTime: Double
     
     /// Current time, updated every tick to refresh the countdown text
     @State private var now: Date = .now

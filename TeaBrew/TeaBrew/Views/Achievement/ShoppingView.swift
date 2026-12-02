@@ -18,6 +18,13 @@ struct ShoppingView: View {
     let blackTeaValue:Int16 = 100
     let whiteTeaValue:Int16 = 1000
     
+    /// Shows an alert when the user doesn't have enough coins
+    @State private var showNotEnoughCoins = false
+    /// Message shown in the "not enough coins" alert
+    @State private var notEnoughCoinsMessage = ""
+    /// Changes after every successful purchase to play a success haptic
+    @State private var purchaseCount = 0
+    
     var body: some View {
         NavigationStack{
             VStack{
@@ -43,10 +50,7 @@ struct ShoppingView: View {
                     ShoppingComponent(isUnlocked: true, teaName: "Black Tea", value: blackTeaValue)
                 } else{
                     Button(action: {
-                        // Only unlock when both records exist and there are enough coins
-                        if let coins = viewModel.coins, let tea = viewModel.tea, coins.coins > blackTeaValue{
-                            let leafCoins = coins.coins - blackTeaValue
-                            viewModel.updateCoins(coins: coins, coinsValue: leafCoins)
+                        buyTea(name: "Black Tea", price: blackTeaValue) { tea in
                             viewModel.updateBlackTea(tea: tea, blackTea: true)
                         }
                     }, label: {
@@ -58,10 +62,7 @@ struct ShoppingView: View {
                     ShoppingComponent(isUnlocked: true, teaName: "White Tea", value: whiteTeaValue)
                 } else{
                     Button(action: {
-                        // Only unlock when both records exist and there are enough coins
-                        if let coins = viewModel.coins, let tea = viewModel.tea, coins.coins > whiteTeaValue{
-                            let leafCoins = coins.coins - whiteTeaValue
-                            viewModel.updateCoins(coins: coins, coinsValue: leafCoins)
+                        buyTea(name: "White Tea", price: whiteTeaValue) { tea in
                             viewModel.updateWhiteTea(tea: tea, whiteTea: true)
                         }
                     }, label: {
@@ -83,7 +84,43 @@ struct ShoppingView: View {
                 viewModel.getTea()
                 viewModel.getCoins()
             }
+            // Tell the user why nothing was unlocked
+            .alert("Not enough leaf coins", isPresented: $showNotEnoughCoins) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text(notEnoughCoinsMessage)
+            }
+            // Haptic feedback: error when the purchase fails, success when a tea is unlocked
+            .sensoryFeedback(.error, trigger: showNotEnoughCoins) { _, isShowing in isShowing }
+            .sensoryFeedback(.success, trigger: purchaseCount)
         }
+    }
+    
+    /// Tries to unlock a tea with leaf coins.
+    ///
+    /// - If the balance is at least the price, the coins are spent and the tea is unlocked.
+    /// - Otherwise an alert tells the user how many coins are missing.
+    /// - Parameters:
+    ///   - name: Tea name shown in the alert
+    ///   - price: Price in leaf coins
+    ///   - unlock: Marks the tea as unlocked in Core Data
+    private func buyTea(name: String, price: Int16, unlock: (Tea) -> Void) {
+        guard let coins = viewModel.coins, let tea = viewModel.tea else { return }
+        
+        // Use >= so having exactly the price is enough
+        guard coins.coins >= price else {
+            notEnoughCoinsMessage = "You need \(price - coins.coins) more leaf coins to unlock \(name)."
+            showNotEnoughCoins = true
+            return
+        }
+        
+        viewModel.updateCoins(coins: coins, coinsValue: coins.coins - price)
+        unlock(tea)
+        
+        // Reload so the coin count and the unlocked tea update on screen right away
+        viewModel.getCoins()
+        viewModel.getTea()
+        purchaseCount += 1
     }
 }
 

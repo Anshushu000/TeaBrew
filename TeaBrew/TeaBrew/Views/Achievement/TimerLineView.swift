@@ -12,6 +12,11 @@ struct TimerLineView: View {
     @ObservedObject var viewModel = CoredataViewModel()
     @ObservedObject var coredataModel: CoredataViewModel
     
+    /// Leaf coins needed to delete one record from the history
+    private let deleteCost: Int16 = 60
+    /// Shows an alert when the user doesn't have enough coins to delete
+    @State private var showNotEnoughCoins = false
+    
     var body: some View {
         NavigationStack{
             VStack{
@@ -35,17 +40,24 @@ struct TimerLineView: View {
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
                         .swipeActions {
-                            //Delete time when the game coin are greater than the 60, then the coins reduce 60 and the pomodoro item deleted
-                            Button(role: .destructive) {
-                                // Unwrap coins safely instead of using `coins!`
-                                if let coins = coredataModel.coins, coins.coins > 60{
-                                    let leafcoins = coins.coins - 60
-                                    coredataModel.updateCoins(coins: coins, coinsValue: leafcoins)
+                            // Deleting a record costs 60 coins.
+                            // Not using `role: .destructive`, because that animates the row away
+                            // even when the delete is refused; the red tint keeps the same look.
+                            Button {
+                                // Use >= so having exactly 60 coins is enough
+                                if let coins = coredataModel.coins, coins.coins >= deleteCost{
+                                    coredataModel.updateCoins(coins: coins, coinsValue: coins.coins - deleteCost)
                                     viewModel.deletePomodoro(i)
+                                    // Reload so the row disappears and the coin count updates
+                                    viewModel.getPomodoro()
+                                    coredataModel.getCoins()
+                                } else {
+                                    showNotEnoughCoins = true
                                 }
                             } label: {
                                 Image(systemName: "trash")
                             }
+                            .tint(.red)
                         }
                 }
                 .scrollContentBackground(.hidden)
@@ -59,6 +71,14 @@ struct TimerLineView: View {
             }
             .navigationTitle("Time Line")
             .background(Color.background)
+            // Tell the user why the record was not deleted
+            .alert("Not enough leaf coins", isPresented: $showNotEnoughCoins) {
+                Button("OK", role: .cancel) {}
+            } message: {
+                Text("Deleting a record costs \(deleteCost) leaf coins. You have \(coredataModel.coins?.coins ?? 0).")
+            }
+            // Error haptic when the delete is refused
+            .sensoryFeedback(.error, trigger: showNotEnoughCoins) { _, isShowing in isShowing }
         }
     }
 }
