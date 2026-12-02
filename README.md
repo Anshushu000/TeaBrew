@@ -9,7 +9,7 @@
 
 A time-management app for iOS that combines a Pomodoro timer, a daily calendar and a small reward system built around tea.
 
-<sub>🇧🇷 Tea Brew é um aplicativo de gerenciamento de tempo com cronometragem e organização pelo calendário.</sub>
+<sub>Tea Brew é um aplicativo de gerenciamento de tempo com cronometragem e organização pelo calendário.</sub>
 
 <a href="https://apps.apple.com/br/app/teabrew/id6749084085"><img src="https://img.shields.io/badge/Download_on_the-App_Store-0D96F6?style=for-the-badge&logo=apple&logoColor=white" alt="Download on the App Store"/></a>
 
