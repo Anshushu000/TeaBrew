@@ -9,10 +9,13 @@ import SwiftUI
 /// Rest Timer View
 struct RestTimerView: View {
     
-    @State private var restTime: Double = 300
+    /// Shared timer state, so a running rest isn't lost when this view is recreated
+    @ObservedObject var timerManager: TimerManager
+    
+    /// Current time, updated every tick to refresh the countdown text
+    @State private var now: Date = .now
     /// timer with 1 seconds
     private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
-    @State private var isStart = false
     @State private var showingEditTimeSheet: Bool = false
     
     //Binding Atributes
@@ -32,59 +35,49 @@ struct RestTimerView: View {
                     .padding()
             }
             
-            Text(timeString(from: Int(restTime)))
+            // Show the remaining time while running, otherwise the selected duration
+            Text(timeString(from: Int(timerManager.remainingTime(.rest, now: now) ?? selectedRestTime)))
                 .foregroundStyle(.text2)
                 .font(.largeTitle)
             //Countdown Timer
                 .onReceive(timer) { time in
-                    if isStart{
-                        if restTime > 0 {
-                            restTime -= 1
-                        }else{
-                            isStart.toggle()
-                            restTime = selectedRestTime
-                        }
-                    }
-                    else {
-                        ///changed restTime to selectedRestTime(Binding), in the time stop phase
-                        restTime = selectedRestTime
+                    now = time
+                    // Rest is over (also when it ended while the app was in the background)
+                    if timerManager.remainingTime(.rest, now: time) == 0 {
+                        timerManager.stop(.rest)
                     }
                 }
             
             
             Button(action: {
-                if isStart{
-                    isStart.toggle()
-                    restTime = selectedRestTime
-                    removeNotification()
+                if timerManager.isRunning(.rest){
+                    timerManager.stop(.rest)
                 }else{
-                    isStart.toggle()
-                    // Notification Content
-                    let content = UNMutableNotificationContent()
-                    content.title = "Break Time Ended!"
-                    content.subtitle = "It's time to study"
-                    content.sound = UNNotificationSound.default
-                    
-                    // Notification interval trigger
-                    let trigger = UNTimeIntervalNotificationTrigger(timeInterval: selectedRestTime, repeats: false)
-                    
-                    //Notification Request
-                    let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
-                    
-                    UNUserNotificationCenter.current().add(request)
-                    
+                    // TimerManager saves the end date and schedules the notification
+                    timerManager.start(.rest, duration: selectedRestTime)
                 }
             }, label: {
-                Text( isStart ? "Cancel" : "Start")
+                Text( timerManager.isRunning(.rest) ? "Cancel" : "Start")
                     .bold()
                     .padding()
                     .foregroundStyle(.white)
                     .background(
                         RoundedRectangle(cornerRadius: 10)
                             .frame(width: 150, height: 50)
-                            .foregroundStyle( isStart ? .tea1 : .text1)
+                            .foregroundStyle( timerManager.isRunning(.rest) ? .tea1 : .text1)
                     )
             })
+            // Can't start resting while the study timer is running
+            .disabled(timerManager.isRunning(.study))
+            .opacity(timerManager.isRunning(.study) ? 0.4 : 1)
+            
+            // Explain why the Start button is disabled
+            if timerManager.isRunning(.study){
+                Text("Study time is running. Finish or cancel it first.")
+                    .font(.footnote)
+                    .foregroundStyle(.text2)
+                    .padding(.top, 4)
+            }
             
         }
         

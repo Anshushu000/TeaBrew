@@ -15,6 +15,8 @@ struct TimerView: View {
     @State var selectedTea = 0
     @State private var showingEditTimeSheet: Bool = false
     @ObservedObject var viewModel: CoredataViewModel
+    /// Owns the timer state so it survives switching between Study and Rest
+    @StateObject private var timerManager = TimerManager()
     
     var body: some View {
         NavigationStack{
@@ -69,11 +71,11 @@ struct TimerView: View {
                 
                 VStack{
                     if index == 0{
-                        StudyTimeView(viewModel: viewModel, selectedTea: $selectedTea, selectedStudyTime: $selectedStudyTime)
+                        StudyTimeView(viewModel: viewModel, timerManager: timerManager, selectedTea: $selectedTea, selectedStudyTime: $selectedStudyTime)
                             .padding()
                         
                     } else{
-                        RestTimerView(selectedTea: $selectedTea, selectedRestTime: $selectedRestTime)
+                        RestTimerView(timerManager: timerManager, selectedTea: $selectedTea, selectedRestTime: $selectedRestTime)
                             .padding()
                     }
                     

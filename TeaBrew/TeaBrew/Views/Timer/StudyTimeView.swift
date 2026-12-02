@@ -20,11 +20,15 @@ struct StudyTimeView: View {
     @Binding var selectedTea: Int
     @Binding var selectedStudyTime: Double
     
-    @State var studyTime: Double = 600
+    /// Shared timer state, so a running session isn't lost when this view is recreated
+    @ObservedObject var timerManager: TimerManager
+    
+    /// Current time, updated every tick to refresh the countdown text
+    @State private var now: Date = .now
     @State private var showingEditTimeSheet: Bool = false
-    @State var isStart = false
     @State private var isSuccess: Bool = false
     @State private var isFailure: Bool = false
+    
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     
@@ -63,62 +67,47 @@ struct StudyTimeView: View {
                     Image("whiteTea")
                         .padding()
                 }
-                Text(timeString(from: Int(studyTime)))
+                // Show the remaining time while running, otherwise the selected duration
+                Text(timeString(from: Int(timerManager.remainingTime(.study, now: now) ?? selectedStudyTime)))
                     .foregroundStyle(.text2)
                     .font(.largeTitle)
                     .onReceive(timer) { time in
-                        if isStart{
-                            if studyTime > 0 {
-                                studyTime -= 1
-                            }else{
-                                //save success pomodoro
-                                viewModel.createPomodoro(time: selectedStudyTime, timeDate: Date.now, isDone: true)
-                                
-                                viewModel.addCoins(Int(selectedStudyTime / 60))
-                                isSuccess.toggle()
-                                isStart.toggle()
-                                studyTime = selectedStudyTime
-                            }
-                        }
-                        else {
-                            studyTime = selectedStudyTime
+                        now = time
+                        // Session is over (also when it ended while the app was in the background)
+                        if timerManager.remainingTime(.study, now: time) == 0 {
+                            finishStudy()
                         }
                     }
                 
                 Button(action: {
-                    if isStart{
-                        isFailure.toggle()
-                        isStart.toggle()
-                        removeNotification()
-                        studyTime = selectedStudyTime
-                        //save failure pomodoro
-                        viewModel.createPomodoro(time: selectedStudyTime, timeDate: Date.now, isDone: false)
+                    if timerManager.isRunning(.study){
+                        cancelStudy()
                     }else{
-                        isStart.toggle()
-                        //Notification
-                        let content = UNMutableNotificationContent()
-                        content.title = "Study Time Ended!"
-                        content.subtitle = "It's time to break"
-                        content.sound = UNNotificationSound.default
-                        
-                        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: selectedStudyTime, repeats: false)
-                        
-                        let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: trigger)
-                        
-                        UNUserNotificationCenter.current().add(request)
-                        
+                        // TimerManager saves the end date and schedules the notification
+                        timerManager.start(.study, duration: selectedStudyTime)
                     }
                 }, label: {
-                    Text( isStart ? "Cancel" : "Start")
+                    Text( timerManager.isRunning(.study) ? "Cancel" : "Start")
                         .bold()
                         .padding()
                         .foregroundStyle(.white)
                         .background(
                             RoundedRectangle(cornerRadius: 10)
                                 .frame(width: 150, height: 50)
-                                .foregroundStyle( isStart ? .tea1 : .text1)
+                                .foregroundStyle( timerManager.isRunning(.study) ? .tea1 : .text1)
                         )
                 })
+                // Can't start studying while the rest timer is running
+                .disabled(timerManager.isRunning(.rest))
+                .opacity(timerManager.isRunning(.rest) ? 0.4 : 1)
+                
+                // Explain why the Start button is disabled
+                if timerManager.isRunning(.rest){
+                    Text("Rest time is running. Finish or cancel it first.")
+                        .font(.footnote)
+                        .foregroundStyle(.text2)
+                        .padding(.top, 4)
+                }
                 
             }
             .onAppear(){
@@ -137,6 +126,32 @@ struct StudyTimeView: View {
         }
     }
     
+    
+    // MARK: - Session results
+    
+    /// Called when the study time is over: saves a successful pomodoro and adds coins
+    private func finishStudy() {
+        // Use the duration the session was started with, not the current selection
+        let duration = timerManager.duration(.study) ?? selectedStudyTime
+        timerManager.stop(.study)
+        
+        //save success pomodoro
+        viewModel.createPomodoro(time: duration, timeDate: Date.now, isDone: true)
+        // 1 coin per minute studied
+        viewModel.addCoins(Int(duration / 60))
+        isSuccess = true
+    }
+    
+    /// Called when the user cancels a running session: saves a failed pomodoro
+    private func cancelStudy() {
+        let duration = timerManager.duration(.study) ?? selectedStudyTime
+        timerManager.stop(.study)
+        
+        //save failure pomodoro
+        viewModel.createPomodoro(time: duration, timeDate: Date.now, isDone: false)
+        isFailure = true
+    }
+
 }
 
 //#Preview {
