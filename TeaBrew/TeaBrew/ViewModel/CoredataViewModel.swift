@@ -65,6 +65,24 @@ class CoredataViewModel: ObservableObject{
         print("update\(coinsValue)")
     }
     
+    /// Safely adds leaf coins to the balance.
+    ///
+    /// The balance is stored as `Int16` in Core Data (max 32767). Adding with `+` would
+    /// crash on overflow, so the result is computed in `Int` and clamped to the `Int16` range.
+    /// If no `Coins` record exists yet, one is created.
+    /// - Parameter amount: Number of coins to add (e.g. minutes studied).
+    func addCoins(_ amount: Int){
+        // Compute in Int to avoid Int16 overflow, then clamp to Int16 bounds
+        let current = Int(coins?.coins ?? 0)
+        let newValue = Int16(clamping: current + amount)
+        
+        if let coins = coins {
+            updateCoins(coins: coins, coinsValue: newValue)
+        } else {
+            createCoins(coinsValue: newValue)
+        }
+    }
+    
     
     // Tea View Model
     func getTea(){

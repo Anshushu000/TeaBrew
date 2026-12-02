@@ -37,9 +37,10 @@ struct TimerLineView: View {
                         .swipeActions {
                             //Delete time when the game coin are greater than the 60, then the coins reduce 60 and the pomodoro item deleted
                             Button(role: .destructive) {
-                                if coredataModel.coins?.coins ?? 0 > 60{
-                                    let leafcoins = (coredataModel.coins!.coins) - 60
-                                    coredataModel.updateCoins(coins: coredataModel.coins!, coinsValue: leafcoins)
+                                // Unwrap coins safely instead of using `coins!`
+                                if let coins = coredataModel.coins, coins.coins > 60{
+                                    let leafcoins = coins.coins - 60
+                                    coredataModel.updateCoins(coins: coins, coinsValue: leafcoins)
                                     viewModel.deletePomodoro(i)
                                 }
                             } label: {

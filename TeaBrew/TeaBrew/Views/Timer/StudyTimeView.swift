@@ -74,15 +74,7 @@ struct StudyTimeView: View {
                                 //save success pomodoro
                                 viewModel.createPomodoro(time: selectedStudyTime, timeDate: Date.now, isDone: true)
                                 
-                                //save coins here too
-                                if (viewModel.coins == nil){
-                                    viewModel.createCoins(coinsValue: Int16(selectedStudyTime/60))
-                                }else{
-                                    ///Count new coins value
-                                    let leafCoins = (viewModel.coins!.coins) + Int16(selectedStudyTime/60)
-                                    
-                                    viewModel.updateCoins(coins: viewModel.coins!, coinsValue: leafCoins)
-                                }
+                                viewModel.addCoins(Int(selectedStudyTime / 60))
                                 isSuccess.toggle()
                                 isStart.toggle()
                                 studyTime = selectedStudyTime

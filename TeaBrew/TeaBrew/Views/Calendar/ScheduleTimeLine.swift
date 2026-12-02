@@ -20,8 +20,9 @@ struct ScheduleTimeLine: View {
     /// filter to same day and hour
     var filter:[Schedule]{
         viewModel.schedules.filter {
-            time.toString(format: "h a") == $0.date!.toString(format: "h a") &&
-            selectdate.toString(format: "yyyy-MM-dd") == $0.date!.toString(format: "yyyy-MM-dd")
+            guard let date = $0.date else { return false }
+            return time.toString(format: "h a") == date.toString(format: "h a") &&
+            selectdate.toString(format: "yyyy-MM-dd") == date.toString(format: "yyyy-MM-dd")
         }
     }
     

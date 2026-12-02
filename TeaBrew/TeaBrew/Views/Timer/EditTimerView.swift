@@ -66,20 +66,19 @@ struct EditTimerView: View {
                         .font(.largeTitle)
                     
                     Picker("", selection: $teas) {
-                        ///if viewModel.tea is true, display in screen
-                        if viewModel.tea!.greenTea {
+                        if viewModel.tea?.greenTea ?? true {
                             Text("Green Tea").tag(0)
                                 .bold()
                                 .foregroundStyle(.accent)
                         }
                         
-                        if viewModel.tea!.blackTea {
+                        if viewModel.tea?.blackTea ?? false {
                             Text("Black Tea").tag(1)
                                 .bold()
                                 .foregroundStyle(.accent)
                         }
                         
-                        if viewModel.tea!.whiteTea {
+                        if viewModel.tea?.whiteTea ?? false {
                             Text("White Tea").tag(2)
                                 .bold()
                                 .foregroundStyle(.accent)

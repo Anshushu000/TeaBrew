@@ -38,31 +38,34 @@ struct ShoppingView: View {
                 ShoppingComponent(isUnlocked: viewModel.tea?.greenTea ?? true, teaName: "Green Tea", value: 0)
                 
                 
-                if viewModel.tea!.blackTea{
-                    ShoppingComponent(isUnlocked: viewModel.tea!.blackTea, teaName: "Black Tea", value: blackTeaValue)
+                // Use optional values instead of `tea!` / `coins!` so a missing record can't crash the app
+                if viewModel.tea?.blackTea ?? false{
+                    ShoppingComponent(isUnlocked: true, teaName: "Black Tea", value: blackTeaValue)
                 } else{
                     Button(action: {
-                        if viewModel.coins?.coins ?? 0 > blackTeaValue{
-                            let leafCoins = (viewModel.coins!.coins) - blackTeaValue
-                            viewModel.updateCoins(coins: viewModel.coins!, coinsValue: leafCoins)
-                            viewModel.updateBlackTea(tea: viewModel.tea!, blackTea: true)
+                        // Only unlock when both records exist and there are enough coins
+                        if let coins = viewModel.coins, let tea = viewModel.tea, coins.coins > blackTeaValue{
+                            let leafCoins = coins.coins - blackTeaValue
+                            viewModel.updateCoins(coins: coins, coinsValue: leafCoins)
+                            viewModel.updateBlackTea(tea: tea, blackTea: true)
                         }
                     }, label: {
-                        ShoppingComponent(isUnlocked: viewModel.tea!.blackTea, teaName: "Black Tea", value: blackTeaValue)
+                        ShoppingComponent(isUnlocked: false, teaName: "Black Tea", value: blackTeaValue)
                     })
                 }
                 
-                if viewModel.tea!.whiteTea {
-                    ShoppingComponent(isUnlocked: viewModel.tea!.whiteTea, teaName: "White Tea", value: whiteTeaValue)
+                if viewModel.tea?.whiteTea ?? false {
+                    ShoppingComponent(isUnlocked: true, teaName: "White Tea", value: whiteTeaValue)
                 } else{
                     Button(action: {
-                        if viewModel.coins?.coins ?? 0 > whiteTeaValue{
-                            let leafCoins = (viewModel.coins!.coins) - whiteTeaValue
-                            viewModel.updateCoins(coins: viewModel.coins!, coinsValue: leafCoins)
-                            viewModel.updateWhiteTea(tea: viewModel.tea!, whiteTea: true)
+                        // Only unlock when both records exist and there are enough coins
+                        if let coins = viewModel.coins, let tea = viewModel.tea, coins.coins > whiteTeaValue{
+                            let leafCoins = coins.coins - whiteTeaValue
+                            viewModel.updateCoins(coins: coins, coinsValue: leafCoins)
+                            viewModel.updateWhiteTea(tea: tea, whiteTea: true)
                         }
                     }, label: {
-                        ShoppingComponent(isUnlocked: viewModel.tea!.whiteTea, teaName: "White Tea", value: whiteTeaValue)
+                        ShoppingComponent(isUnlocked: false, teaName: "White Tea", value: whiteTeaValue)
                     })
                 }
                 Spacer()
