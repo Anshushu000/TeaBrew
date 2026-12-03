@@ -14,7 +14,8 @@ struct EditScheduleView: View {
     
     @Environment(\.dismiss) var dismiss
     @ObservedObject public var schedule: Schedule
-    @ObservedObject var viewModel = CoredataViewModel()
+    /// Shared view model passed from ScheduleView
+    @ObservedObject var viewModel: CoredataViewModel
     
     /// Schedule Atributes
     @State var title: String
@@ -24,15 +25,18 @@ struct EditScheduleView: View {
     @State var selectcolor : String = "tea1"
     
     /// Init the shcedule with self value in `Coredata`
-    /// - Parameter schedule: selected ``schedule``
-    init(schedule: Schedule) {
-        self.schedule = schedule
+    /// - Parameters:
+    ///   - schedule: selected ``schedule``
+    ///   - viewModel: shared view model, so saving / deleting updates the calendar right away
+    init(schedule: Schedule, viewModel: CoredataViewModel) {
+        _schedule = ObservedObject(wrappedValue: schedule)
+        _viewModel = ObservedObject(wrappedValue: viewModel)
         
-        self.title = schedule.title ?? "No Title"
-        self.desc = schedule.desc ?? "No description"
-        self.date = schedule.date ?? Date.now
-        self.duration = schedule.duration
-        self.selectcolor = schedule.color ?? "tea1"
+        _title = State(initialValue: schedule.title ?? "No Title")
+        _desc = State(initialValue: schedule.desc ?? "No description")
+        _date = State(initialValue: schedule.date ?? Date.now)
+        _duration = State(initialValue: schedule.duration)
+        _selectcolor = State(initialValue: schedule.color ?? "tea1")
     }
     
     /// Color  in ``MyColores``

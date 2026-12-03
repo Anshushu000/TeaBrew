@@ -9,8 +9,8 @@ import SwiftUI
 
 /// Time Line View
 struct TimerLineView: View {
-    @ObservedObject var viewModel = CoredataViewModel()
-    @ObservedObject var coredataModel: CoredataViewModel
+    /// Shared view model (used to be two separate ones: one for pomodoro, one for coins)
+    @ObservedObject var viewModel: CoredataViewModel
     
     /// Leaf coins needed to delete one record from the history
     private let deleteCost: Int16 = 60
@@ -26,7 +26,7 @@ struct TimerLineView: View {
                     Image(systemName: "leaf.fill")
                         .foregroundStyle(.leaf)
                     
-                    Text("\(coredataModel.coins?.coins ?? 2)")
+                    Text("\(viewModel.coins?.coins ?? 0)")
                         .foregroundStyle(.text2)
                         .bold()
                         .padding(.trailing)
@@ -40,17 +40,12 @@ struct TimerLineView: View {
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
                         .swipeActions {
-                            // Deleting a record costs 60 coins.
-                            // Not using `role: .destructive`, because that animates the row away
-                            // even when the delete is refused; the red tint keeps the same look.
                             Button {
-                                // Use >= so having exactly 60 coins is enough
-                                if let coins = coredataModel.coins, coins.coins >= deleteCost{
-                                    coredataModel.updateCoins(coins: coins, coinsValue: coins.coins - deleteCost)
+                                if let coins = viewModel.coins, coins.coins >= deleteCost{
+                                    viewModel.updateCoins(coins: coins, coinsValue: coins.coins - deleteCost)
                                     viewModel.deletePomodoro(i)
-                                    // Reload so the row disappears and the coin count updates
                                     viewModel.getPomodoro()
-                                    coredataModel.getCoins()
+                                    viewModel.getCoins()
                                 } else {
                                     showNotEnoughCoins = true
                                 }
@@ -75,7 +70,7 @@ struct TimerLineView: View {
             .alert("Not enough leaf coins", isPresented: $showNotEnoughCoins) {
                 Button("OK", role: .cancel) {}
             } message: {
-                Text("Deleting a record costs \(deleteCost) leaf coins. You have \(coredataModel.coins?.coins ?? 0).")
+                Text("Deleting a record costs \(deleteCost) leaf coins. You have \(viewModel.coins?.coins ?? 0).")
             }
             // Error haptic when the delete is refused
             .sensoryFeedback(.error, trigger: showNotEnoughCoins) { _, isShowing in isShowing }

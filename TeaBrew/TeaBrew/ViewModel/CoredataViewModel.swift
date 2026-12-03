@@ -15,6 +15,21 @@ class CoredataViewModel: ObservableObject{
     @Published var coins: Coins?
     @Published var tea: Tea?
     
+    /// Loads the saved data. On first launch, creates the default coins (0) and tea (green tea).
+    ///
+    /// This used to run in `ContentView.init`. Now the app creates only ONE view model
+    /// (owned by `ContentView` with `@StateObject`), so this runs once.
+    init() {
+        getCoins()
+        getTea()
+        if coins == nil {
+            createCoins(coinsValue: 0)
+        }
+        if tea == nil {
+            createTea(greenTea: true, blackTea: false, whiteTea: false)
+        }
+    }
+    
     // Schedule View Model
     func getSchedule(){
         schedules = CoreDataModel.shared.fetchAllSchedule()
@@ -27,10 +42,14 @@ class CoredataViewModel: ObservableObject{
     
     func updateSchedule(schedule: Schedule, title: String, desc: String, date: Date, color: String, duration: Int16){
         CoreDataModel.shared.updateSchedule(schedule: schedule, title: title, desc: desc, date: date, color:color, duration: duration)
+        // Reload so every view using the shared view model shows the change
+        getSchedule()
         
     }
     
     func deleteSchedule(_ schedule: Schedule) {
+        // Remove from the published list first so views update right away
+        schedules.removeAll { $0 == schedule }
         CoreDataModel.shared.deleteSchedule(schedule)
     }
     
@@ -45,6 +64,8 @@ class CoredataViewModel: ObservableObject{
     }
     
     func deletePomodoro(_ pomodoro: Pomodoro) {
+        // Remove from the published list first so views update right away
+        self.pomodoro.removeAll { $0 == pomodoro }
         CoreDataModel.shared.deletePomodoro(pomodoro)
     }
     
@@ -61,6 +82,9 @@ class CoredataViewModel: ObservableObject{
     }
     
     func updateCoins(coins:Coins, coinsValue: Int16){
+        // Changing a property of a Core Data object doesn't trigger @Published,
+        // so notify the views manually to refresh the coin count
+        objectWillChange.send()
         CoreDataModel.shared.updateCoins(coins: coins, coinsValue: coinsValue)
         print("update\(coinsValue)")
     }
@@ -96,10 +120,14 @@ class CoredataViewModel: ObservableObject{
     }
 
     public func updateBlackTea(tea: Tea, blackTea: Bool){
+        // Notify views so the unlocked tea shows up right away
+        objectWillChange.send()
         CoreDataModel.shared.updateBlackTea(tea: tea, blackTea: blackTea)
     }
     
     public func updateWhiteTea(tea: Tea, whiteTea: Bool){
+        // Notify views so the unlocked tea shows up right away
+        objectWillChange.send()
         CoreDataModel.shared.updateWhiteTea(tea: tea, whiteTea: whiteTea)
     }
     

@@ -73,7 +73,7 @@ struct ShoppingView: View {
                 
             }
             .navigationTitle("Shopping")
-            .frame(width: UIScreen.main.bounds.width)
+            .frame(maxWidth: .infinity) // no UIScreen
             .background(Color.background)
             .refreshable {
                 viewModel.getTea()

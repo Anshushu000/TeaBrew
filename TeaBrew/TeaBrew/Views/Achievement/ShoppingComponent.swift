@@ -16,7 +16,7 @@ struct ShoppingComponent: View {
     var body: some View {
         ZStack{
             RoundedRectangle(cornerRadius: 10)
-                .frame(width: 350, height: 100)
+                .frame(height: 100)
                 .foregroundStyle( isUnlocked ? .leaf : .cinza)
             
             HStack{

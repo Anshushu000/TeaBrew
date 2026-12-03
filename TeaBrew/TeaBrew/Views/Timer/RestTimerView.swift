@@ -81,18 +81,6 @@ struct RestTimerView: View {
             
         }
         
-        .onAppear(){
-            //Notification Authorization
-            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]){
-                sucess, error in
-                if sucess{
-                    print("Permission approved")
-                }else if let error = error {
-                    print(error.localizedDescription)
-                }
-            }
-        }
-        
     }
 }
 

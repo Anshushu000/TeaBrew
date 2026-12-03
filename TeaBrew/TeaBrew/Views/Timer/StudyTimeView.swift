@@ -33,97 +33,96 @@ struct StudyTimeView: View {
 
     
     var body: some View {
-        if isSuccess{
-            VStack{
-                SuccessView()
-                Button(action: {
-                    isSuccess.toggle()
-                }, label: {
-                    BackComponent()
-                })
+        // Timer screen. Success / failure are now shown as full screen covers instead of
+        // replacing this view inside the tab, so they cover the whole screen (coin bar,
+        // Study/Rest picker and tab bar included) without hard-coded screen sizes.
+        VStack{
+            if selectedTea == 0{
+                Image("timerTea")
+                    .padding()
+            }else if selectedTea == 1{
+                Image("blackTea")
+                    .padding()
+            }else{
+                Image("whiteTea")
+                    .padding()
             }
-            .frame(width: UIScreen.main.bounds.width, height: UIScreen.main.bounds.height)
-            .background(Color.background)
-        }else if isFailure{
-            VStack{
-                FailureView()
-                Button(action: {
-                    isFailure.toggle()
-                }, label: {
-                    BackComponent()
-                })
-            }
-            .frame(width: UIScreen.main.bounds.width, height: UIScreen.main.bounds.height)
-            .background(Color.failure)
-        }else{
-            VStack{
-                if selectedTea == 0{
-                    Image("timerTea")
-                        .padding()
-                }else if selectedTea == 1{
-                    Image("blackTea")
-                        .padding()
+            // Show the remaining time while running, otherwise the selected duration
+            Text(timeString(from: Int(timerManager.remainingTime(.study, now: now) ?? selectedStudyTime)))
+                .foregroundStyle(.text2)
+                .font(.largeTitle)
+                .onReceive(timer) { time in
+                    now = time
+                    // Session is over (also when it ended while the app was in the background)
+                    if timerManager.remainingTime(.study, now: time) == 0 {
+                        finishStudy()
+                    }
+                }
+            
+            Button(action: {
+                if timerManager.isRunning(.study){
+                    cancelStudy()
                 }else{
-                    Image("whiteTea")
-                        .padding()
+                    // TimerManager saves the end date and schedules the notification
+                    timerManager.start(.study, duration: selectedStudyTime)
                 }
-                // Show the remaining time while running, otherwise the selected duration
-                Text(timeString(from: Int(timerManager.remainingTime(.study, now: now) ?? selectedStudyTime)))
+            }, label: {
+                Text( timerManager.isRunning(.study) ? "Cancel" : "Start")
+                    .bold()
+                    .padding()
+                    .foregroundStyle(.white)
+                    .background(
+                        RoundedRectangle(cornerRadius: 10)
+                            .frame(width: 150, height: 50)
+                            .foregroundStyle( timerManager.isRunning(.study) ? .tea1 : .text1)
+                    )
+            })
+            // Can't start studying while the rest timer is running
+            .disabled(timerManager.isRunning(.rest))
+            .opacity(timerManager.isRunning(.rest) ? 0.4 : 1)
+            
+            // Explain why the Start button is disabled
+            if timerManager.isRunning(.rest){
+                Text("Rest time is running. Finish or cancel it first.")
+                    .font(.footnote)
                     .foregroundStyle(.text2)
-                    .font(.largeTitle)
-                    .onReceive(timer) { time in
-                        now = time
-                        // Session is over (also when it ended while the app was in the background)
-                        if timerManager.remainingTime(.study, now: time) == 0 {
-                            finishStudy()
-                        }
-                    }
-                
-                Button(action: {
-                    if timerManager.isRunning(.study){
-                        cancelStudy()
-                    }else{
-                        // TimerManager saves the end date and schedules the notification
-                        timerManager.start(.study, duration: selectedStudyTime)
-                    }
-                }, label: {
-                    Text( timerManager.isRunning(.study) ? "Cancel" : "Start")
-                        .bold()
-                        .padding()
-                        .foregroundStyle(.white)
-                        .background(
-                            RoundedRectangle(cornerRadius: 10)
-                                .frame(width: 150, height: 50)
-                                .foregroundStyle( timerManager.isRunning(.study) ? .tea1 : .text1)
-                        )
-                })
-                // Can't start studying while the rest timer is running
-                .disabled(timerManager.isRunning(.rest))
-                .opacity(timerManager.isRunning(.rest) ? 0.4 : 1)
-                
-                // Explain why the Start button is disabled
-                if timerManager.isRunning(.rest){
-                    Text("Rest time is running. Finish or cancel it first.")
-                        .font(.footnote)
-                        .foregroundStyle(.text2)
-                        .padding(.top, 4)
-                }
-                
-            }
-            .onAppear(){
-                viewModel.getCoins()
-                
-                UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .badge, .sound]){
-                    sucess, error in
-                    if sucess{
-                        print("Permission approved")
-                    }else if let error = error {
-                        print(error.localizedDescription)
-                    }
-                }
+                    .padding(.top, 4)
             }
             
         }
+        .onAppear(){
+            viewModel.getCoins()
+        }
+        .fullScreenCover(isPresented: $isSuccess) {
+            resultPage(isSuccess: true)
+        }
+        .fullScreenCover(isPresented: $isFailure) {
+            resultPage(isSuccess: false)
+        }
+    }
+    
+    /// Full screen result page shown after a study session
+    /// - Parameter isSuccess: `true` shows ``SuccessView``, `false` shows ``FailureView``
+    private func resultPage(isSuccess: Bool) -> some View {
+        VStack{
+            Spacer()
+            if isSuccess {
+                SuccessView()
+            } else {
+                FailureView()
+            }
+            Button(action: {
+                // Closing the cover goes back to the timer
+                self.isSuccess = false
+                self.isFailure = false
+            }, label: {
+                BackComponent()
+            })
+            Spacer()
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        // Fill the whole screen, including behind the status bar
+        .background((isSuccess ? Color.background : Color.failure).ignoresSafeArea())
     }
     
     

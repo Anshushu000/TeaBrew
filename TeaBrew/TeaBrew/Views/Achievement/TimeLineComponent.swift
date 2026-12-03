@@ -12,12 +12,11 @@ import SwiftUI
 /// Display the end time of ``pomodoro``
 struct TimeLineComponent: View {
     @ObservedObject public var pomodoro: Pomodoro
-    @ObservedObject var viewModel = CoredataViewModel()
     
     var body: some View {
         ZStack{
             RoundedRectangle(cornerRadius: 10)
-                .frame(width: 350, height: 100)
+                .frame(height: 100) // flexible width instead of a fixed 350pt
                 .foregroundStyle( pomodoro.isDone ? .leaf : .failure)
             
             HStack{
@@ -44,9 +43,6 @@ struct TimeLineComponent: View {
                 }
                 .padding(.leading, 30)
             }
-        }
-        .onAppear(){
-            viewModel.getPomodoro()
         }
     }
 }

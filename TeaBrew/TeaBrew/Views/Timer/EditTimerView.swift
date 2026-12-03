@@ -120,6 +120,10 @@ struct EditTimerView: View {
                 
                 viewModel.getTea()
                 
+                // Start from the current settings instead of the fixed defaults (20 min / 5 min / green tea)
+                studyTime = selectedStudyTime
+                restTime = selectedRestTime
+                teas = selectedTea
             }
         }
     }

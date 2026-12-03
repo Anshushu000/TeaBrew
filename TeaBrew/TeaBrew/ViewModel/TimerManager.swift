@@ -122,7 +122,16 @@ final class TimerManager: ObservableObject {
         // A fixed identifier per mode lets us cancel exactly this notification later
         let request = UNNotificationRequest(identifier: notificationID(mode), content: content, trigger: trigger)
         
-        UNUserNotificationCenter.current().add(request)
+        // Ask for permission here (once, when a timer first starts) instead of on every onAppear.
+        // If the user already answered, this returns right away without showing a prompt.
+        let center = UNUserNotificationCenter.current()
+        center.requestAuthorization(options: [.alert, .badge, .sound]) { granted, error in
+            if let error = error {
+                print(error.localizedDescription)
+            }
+            guard granted else { return }
+            center.add(request)
+        }
     }
     
     // MARK: - Keys

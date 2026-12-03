@@ -10,7 +10,8 @@ import SwiftUI
 /// Created Schedule Componente and Display
 struct ScheduleView: View {
     @ObservedObject public var schedule: Schedule
-    @ObservedObject var viewModel = CoredataViewModel()
+    /// Shared view model passed from ScheduleTimeLine
+    @ObservedObject var viewModel: CoredataViewModel
     @State private var showingEditSheet: Bool = false
     @State private var isOpened: Bool = false
     
@@ -73,7 +74,7 @@ struct ScheduleView: View {
                         .sheet(isPresented: $showingEditSheet, onDismiss: {
                             viewModel.getSchedule()
                         }) {
-                            EditScheduleView(schedule:schedule)
+                            EditScheduleView(schedule: schedule, viewModel: viewModel)
                         }
                     }
                 }
@@ -88,9 +89,6 @@ struct ScheduleView: View {
                         .fill(Color(schedule.color ?? "leaf").opacity(0.5))
                 }
             )
-            .onAppear(){
-                viewModel.getSchedule()
-            }
         }
     }
 

@@ -9,20 +9,13 @@ import SwiftUI
 
 struct ContentView: View {
     
-    var coreDataViewModel = CoredataViewModel()
+    /// The single view model shared by the whole app.
+    /// `@StateObject` keeps the same instance alive instead of creating new ones on every update.
+    @StateObject private var coreDataViewModel = CoredataViewModel()
     let navigationTitleColor = NavigationTitleColor()
     
-    /// Init Coins and Tea. If they don't exist, create one
+    // Default coins / tea are now created in CoredataViewModel.init()
     init() {
-        coreDataViewModel.getCoins()
-        coreDataViewModel.getTea()
-        if coreDataViewModel.coins == nil {
-            coreDataViewModel.createCoins(coinsValue: 0)
-        }
-        
-        if coreDataViewModel.tea == nil {
-            coreDataViewModel.createTea(greenTea: true, blackTea: false, whiteTea: false)
-        }
         /// TabBar background color
         UITabBar.appearance().backgroundColor = .text1
     }
@@ -35,7 +28,7 @@ struct ContentView: View {
                         Label("Timer", systemImage: "leaf.fill")
                     }
                 
-                CalendarView()
+                CalendarView(viewModel: coreDataViewModel)
                     .tabItem{
                         Label("Calendar", systemImage: "laurel.trailing")
                     }

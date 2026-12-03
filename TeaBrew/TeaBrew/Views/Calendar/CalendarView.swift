@@ -15,7 +15,8 @@ import SwiftUI
 /// - Add New Schedule
 struct CalendarView: View {
     @State public var selectDate = Date()
-    @ObservedObject var viewModel = CoredataViewModel()
+    /// Shared view model passed from ContentView (no longer creates its own copy)
+    @ObservedObject var viewModel: CoredataViewModel
     
     /// hour list
     let hours = Calendar.current.hourOfDay
@@ -45,7 +46,7 @@ struct CalendarView: View {
                 
                 List(hours, id: \.self){
                     time in
-                    ScheduleTimeLine(time:time, selectdate: selectDate)
+                    ScheduleTimeLine(viewModel: viewModel, time: time, selectdate: selectDate)
                         .listRowBackground(Color.background)
                 }
                 .scrollContentBackground(.hidden)
@@ -55,7 +56,7 @@ struct CalendarView: View {
             .navigationTitle("Calendar")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    NavigationLink(destination: NewScheduleView()){
+                    NavigationLink(destination: NewScheduleView(viewModel: viewModel)){
                         Image(systemName: "plus")
                     }
                 }
@@ -69,5 +70,5 @@ struct CalendarView: View {
 }
 
 #Preview {
-    CalendarView()
+    CalendarView(viewModel: CoredataViewModel())
 }

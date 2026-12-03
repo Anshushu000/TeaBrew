@@ -12,7 +12,9 @@ import SwiftUI
 ///Filter to same day and hour
 /// - If it is empty after filtering, display the line, if not, list schedule component
 struct ScheduleTimeLine: View {
-    @ObservedObject var viewModel = CoredataViewModel()
+    /// Shared view model passed from CalendarView.
+    /// Before, each of the 24 hour rows created its own view model and fetched all schedules.
+    @ObservedObject var viewModel: CoredataViewModel
     
     var time: Date
     var selectdate: Date
@@ -34,21 +36,18 @@ struct ScheduleTimeLine: View {
             
             if filter.isEmpty{
                 Rectangle()
-                    .frame(width: 260, height:2)
+                    .frame(maxWidth: .infinity, maxHeight: 2) // fills the row on any screen size
                     .foregroundStyle(.text2)
             }else{
                 VStack{
                     ForEach(filter){
                         i in
                         Section{
-                            ScheduleView(schedule: i)
+                            ScheduleView(schedule: i, viewModel: viewModel)
                         }
                     }
                 }
             }
-        }
-        .onAppear(){
-            viewModel.getSchedule()
         }
         
     }

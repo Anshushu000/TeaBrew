@@ -19,7 +19,7 @@ struct AchievementView: View {
             VStack{
                 ZStack{
                     RoundedRectangle(cornerRadius: 10)
-                        .frame(width: 350, height: 50)
+                        .frame(height: 50)
                         .foregroundStyle(.leaf)
                     HStack{
                         Text("Time Line")
@@ -29,7 +29,7 @@ struct AchievementView: View {
                         
                         Spacer()
                         
-                        NavigationLink(destination: TimerLineView(coredataModel: viewModel),
+                        NavigationLink(destination: TimerLineView(viewModel: viewModel),
                                        label: {
                             Image(systemName: "chevron.right")
                                 .foregroundStyle(.text2)
@@ -45,7 +45,7 @@ struct AchievementView: View {
                 
                 ZStack{
                     RoundedRectangle(cornerRadius: 10)
-                        .frame(width: 350, height: 50)
+                        .frame(height: 50) // flexible width instead of a fixed 350pt
                         .foregroundStyle(.leaf)
                     HStack{
                         Text("Shopping")

@@ -13,7 +13,8 @@ import SwiftUI
 /// - get input of data and saved them
 struct NewScheduleView: View {
     @Environment(\.dismiss) var dismiss
-    @ObservedObject var viewModel = CoredataViewModel()
+    /// Shared view model passed from CalendarView, so the new schedule shows up right away
+    @ObservedObject var viewModel: CoredataViewModel
     
     // Atributes of schedule
     @State var title: String = ""
@@ -124,5 +125,5 @@ struct NewScheduleView: View {
 
 
 #Preview {
-    NewScheduleView()
+    NewScheduleView(viewModel: CoredataViewModel())
 }

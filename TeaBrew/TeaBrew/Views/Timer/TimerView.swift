@@ -27,7 +27,7 @@ struct TimerView: View {
                     Image(systemName: "leaf.fill")
                         .foregroundStyle(.leaf)
                     
-                    Text("\(viewModel.coins?.coins ?? 2)")
+                    Text("\(viewModel.coins?.coins ?? 0)")
                         .foregroundStyle(.text2)
                         .bold()
                         .padding(.trailing)
@@ -44,7 +44,7 @@ struct TimerView: View {
                             .foregroundStyle(self.index == 0 ? .white : .gray)
                             .bold()
                             .padding(.vertical, 10)
-                            .frame(width: (UIScreen.main.bounds.width - 50)/2)
+                            .frame(maxWidth: .infinity) // share the width equally, no UIScreen
                         
                     })
                     .background(self.index == 0 ? .text1 : .clear)
@@ -58,7 +58,7 @@ struct TimerView: View {
                             .foregroundStyle(self.index == 1 ? .white : .gray)
                             .bold()
                             .padding(.vertical, 10)
-                            .frame(width: (UIScreen.main.bounds.width - 50)/2)
+                            .frame(maxWidth: .infinity) // share the width equally, no UIScreen
                         
                     })
                     .background(self.index == 1 ? .text1 : .clear)
@@ -66,6 +66,8 @@ struct TimerView: View {
                 }
                 .background(Color.black.opacity(0.1))
                 .clipShape(Capsule())
+                // Same side margins as before, without reading the screen size
+                .padding(.horizontal, 25)
                 .padding(.vertical)
                 
                 
