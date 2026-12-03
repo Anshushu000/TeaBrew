@@ -54,7 +54,7 @@ struct RestTimerView: View {
                     timerManager.stop(.rest)
                 }else{
                     // TimerManager saves the end date and schedules the notification
-                    timerManager.start(.rest, duration: selectedRestTime)
+                    timerManager.start(.rest, duration: selectedRestTime, teaName: TimerManager.teaName(for: selectedTea))
                 }
             }, label: {
                 Text( timerManager.isRunning(.rest) ? "Cancel" : "Start")

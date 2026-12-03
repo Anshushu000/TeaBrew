@@ -5,6 +5,7 @@
 //  Created by anshu Li on 02/12/26.
 //
 
+import ActivityKit
 import Foundation
 import UserNotifications
 
@@ -40,6 +41,20 @@ final class TimerManager: ObservableObject {
                 durations[mode] = defaults.double(forKey: durationKey(mode))
             }
         }
+        
+        // If no timer is running, remove any Live Activity left over from a previous launch
+        if endDates.isEmpty {
+            endLiveActivities()
+        }
+    }
+    
+    /// Display name of a tea from its picker index (0 green, 1 black, 2 white)
+    static func teaName(for index: Int) -> String {
+        switch index {
+        case 1: return "Black Tea"
+        case 2: return "White Tea"
+        default: return "Green Tea"
+        }
     }
     
     // MARK: - Reading state
@@ -74,7 +89,8 @@ final class TimerManager: ObservableObject {
     /// - Parameters:
     ///   - mode: Study or rest
     ///   - duration: Length of the session in seconds
-    func start(_ mode: Mode, duration: Double) {
+    ///   - teaName: Selected tea, shown in the Live Activity
+    func start(_ mode: Mode, duration: Double, teaName: String) {
         // Safety check: never run study and rest at the same time
         guard canStart(mode) else { return }
         
@@ -87,6 +103,7 @@ final class TimerManager: ObservableObject {
         defaults.set(duration, forKey: durationKey(mode))
         
         scheduleNotification(for: mode, after: duration)
+        startLiveActivity(for: mode, endDate: endDate, teaName: teaName)
     }
     
     /// Stops a timer (cancelled or finished) and removes its notification
@@ -101,6 +118,44 @@ final class TimerManager: ObservableObject {
         let center = UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers: [notificationID(mode)])
         center.removeDeliveredNotifications(withIdentifiers: [notificationID(mode)])
+        
+        // Only one timer runs at a time, so ending all activities is safe
+        endLiveActivities()
+    }
+    
+    // MARK: - Live Activity
+    
+    /// Shows the countdown on the Lock Screen and in the Dynamic Island
+    private func startLiveActivity(for mode: Mode, endDate: Date, teaName: String) {
+        // The user can turn Live Activities off in Settings
+        guard ActivityAuthorizationInfo().areActivitiesEnabled else { return }
+        
+        // Make sure there is never more than one TeaBrew activity
+        endLiveActivities()
+        
+        let attributes = TeaTimerAttributes(isStudy: mode == .study, teaName: teaName)
+        let state = TeaTimerAttributes.ContentState(startDate: .now, endDate: endDate)
+        // staleDate = endDate: after it, the widget can show "Time's up!" even if the app is not running
+        let content = ActivityContent(state: state, staleDate: endDate)
+        
+        do {
+            _ = try Activity.request(attributes: attributes, content: content, pushType: nil)
+        } catch {
+            print("Could not start Live Activity: \(error.localizedDescription)")
+        }
+    }
+    
+    /// Removes every TeaBrew Live Activity right away
+    private func endLiveActivities() {
+        // Read from `Activity.activities` instead of keeping a reference,
+        // so this also works after the app was closed and reopened
+        let activities = Activity<TeaTimerAttributes>.activities
+        guard !activities.isEmpty else { return }
+        Task {
+            for activity in activities {
+                await activity.end(nil, dismissalPolicy: .immediate)
+            }
+        }
     }
     
     // MARK: - Notification

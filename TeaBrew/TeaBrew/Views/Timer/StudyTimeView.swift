@@ -33,9 +33,6 @@ struct StudyTimeView: View {
 
     
     var body: some View {
-        // Timer screen. Success / failure are now shown as full screen covers instead of
-        // replacing this view inside the tab, so they cover the whole screen (coin bar,
-        // Study/Rest picker and tab bar included) without hard-coded screen sizes.
         VStack{
             if selectedTea == 0{
                 Image("timerTea")
@@ -64,7 +61,7 @@ struct StudyTimeView: View {
                     cancelStudy()
                 }else{
                     // TimerManager saves the end date and schedules the notification
-                    timerManager.start(.study, duration: selectedStudyTime)
+                    timerManager.start(.study, duration: selectedStudyTime, teaName: TimerManager.teaName(for: selectedTea))
                 }
             }, label: {
                 Text( timerManager.isRunning(.study) ? "Cancel" : "Start")

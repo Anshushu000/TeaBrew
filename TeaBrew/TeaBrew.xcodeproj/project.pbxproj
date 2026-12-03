@@ -6,11 +6,58 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		3FD74D0930C1DFB5009400C1 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3FD74D0830C1DFB5009400C1 /* WidgetKit.framework */; };
+		3FD74D0B30C1DFB5009400C1 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3FD74D0A30C1DFB5009400C1 /* SwiftUI.framework */; };
+		3FD74D1C30C1DFB6009400C1 /* LiveActivityExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 3FD74D0630C1DFB5009400C1 /* LiveActivityExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		3FD74D1A30C1DFB6009400C1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3FDC97882E2583D40032C6C0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3FD74D0530C1DFB5009400C1;
+			remoteInfo = LiveActivityExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3FD74D1D30C1DFB6009400C1 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				3FD74D1C30C1DFB6009400C1 /* LiveActivityExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		3FD74D0630C1DFB5009400C1 /* LiveActivityExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LiveActivityExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		3FD74D0830C1DFB5009400C1 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		3FD74D0A30C1DFB5009400C1 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		3FDC97902E2583D40032C6C0 /* TeaBrew.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TeaBrew.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		3FD74D2130C1DFB6009400C1 /* Exceptions for "LiveActivity" folder in "LiveActivityExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 3FD74D0530C1DFB5009400C1 /* LiveActivityExtension */;
+		};
+		3FD74D2630C1E22B009400C1 /* Exceptions for "TeaBrew" folder in "LiveActivityExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Shared/TeaTimerAttributes.swift,
+			);
+			target = 3FD74D0530C1DFB5009400C1 /* LiveActivityExtension */;
+		};
 		3FDC9A212E31532E0032C6C0 /* Exceptions for "TeaBrew" folder in "TeaBrew" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -21,10 +68,19 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		3FD74D0C30C1DFB5009400C1 /* LiveActivity */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				3FD74D2130C1DFB6009400C1 /* Exceptions for "LiveActivity" folder in "LiveActivityExtension" target */,
+			);
+			path = LiveActivity;
+			sourceTree = "<group>";
+		};
 		3FDC97922E2583D40032C6C0 /* TeaBrew */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				3FDC9A212E31532E0032C6C0 /* Exceptions for "TeaBrew" folder in "TeaBrew" target */,
+				3FD74D2630C1E22B009400C1 /* Exceptions for "TeaBrew" folder in "LiveActivityExtension" target */,
 			);
 			path = TeaBrew;
 			sourceTree = "<group>";
@@ -32,6 +88,15 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		3FD74D0330C1DFB5009400C1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3FD74D0B30C1DFB5009400C1 /* SwiftUI.framework in Frameworks */,
+				3FD74D0930C1DFB5009400C1 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		3FDC978D2E2583D40032C6C0 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -42,10 +107,21 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		3FD74D0730C1DFB5009400C1 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				3FD74D0830C1DFB5009400C1 /* WidgetKit.framework */,
+				3FD74D0A30C1DFB5009400C1 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		3FDC97872E2583D40032C6C0 = {
 			isa = PBXGroup;
 			children = (
 				3FDC97922E2583D40032C6C0 /* TeaBrew */,
+				3FD74D0C30C1DFB5009400C1 /* LiveActivity */,
+				3FD74D0730C1DFB5009400C1 /* Frameworks */,
 				3FDC97912E2583D40032C6C0 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -54,6 +130,7 @@
 			isa = PBXGroup;
 			children = (
 				3FDC97902E2583D40032C6C0 /* TeaBrew.app */,
+				3FD74D0630C1DFB5009400C1 /* LiveActivityExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -61,6 +138,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		3FD74D0530C1DFB5009400C1 /* LiveActivityExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3FD74D2030C1DFB6009400C1 /* Build configuration list for PBXNativeTarget "LiveActivityExtension" */;
+			buildPhases = (
+				3FD74D0230C1DFB5009400C1 /* Sources */,
+				3FD74D0330C1DFB5009400C1 /* Frameworks */,
+				3FD74D0430C1DFB5009400C1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				3FD74D0C30C1DFB5009400C1 /* LiveActivity */,
+			);
+			name = LiveActivityExtension;
+			packageProductDependencies = (
+			);
+			productName = LiveActivityExtension;
+			productReference = 3FD74D0630C1DFB5009400C1 /* LiveActivityExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		3FDC978F2E2583D40032C6C0 /* TeaBrew */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 3FDC979B2E2583D40032C6C0 /* Build configuration list for PBXNativeTarget "TeaBrew" */;
@@ -68,10 +167,12 @@
 				3FDC978C2E2583D40032C6C0 /* Sources */,
 				3FDC978D2E2583D40032C6C0 /* Frameworks */,
 				3FDC978E2E2583D40032C6C0 /* Resources */,
+				3FD74D1D30C1DFB6009400C1 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				3FD74D1B30C1DFB6009400C1 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				3FDC97922E2583D40032C6C0 /* TeaBrew */,
@@ -90,9 +191,12 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 1640;
+				LastSwiftUpdateCheck = 2700;
 				LastUpgradeCheck = 1640;
 				TargetAttributes = {
+					3FD74D0530C1DFB5009400C1 = {
+						CreatedOnToolsVersion = 27.0;
+					};
 					3FDC978F2E2583D40032C6C0 = {
 						CreatedOnToolsVersion = 16.4;
 					};
@@ -113,11 +217,19 @@
 			projectRoot = "";
 			targets = (
 				3FDC978F2E2583D40032C6C0 /* TeaBrew */,
+				3FD74D0530C1DFB5009400C1 /* LiveActivityExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		3FD74D0430C1DFB5009400C1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		3FDC978E2E2583D40032C6C0 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -128,6 +240,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		3FD74D0230C1DFB5009400C1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		3FDC978C2E2583D40032C6C0 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -137,7 +256,77 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		3FD74D1B30C1DFB6009400C1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3FD74D0530C1DFB5009400C1 /* LiveActivityExtension */;
+			targetProxy = 3FD74D1A30C1DFB6009400C1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		3FD74D1E30C1DFB6009400C1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PW6Y8QR5AB;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LiveActivity/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LiveActivity;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = anshu.TeaBrew.LiveActivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3FD74D1F30C1DFB6009400C1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PW6Y8QR5AB;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = LiveActivity/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = LiveActivity;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = anshu.TeaBrew.LiveActivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		3FDC97992E2583D40032C6C0 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -270,6 +459,7 @@
 				INFOPLIST_FILE = TeaBrew/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Tea Brew";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -305,6 +495,7 @@
 				INFOPLIST_FILE = TeaBrew/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Tea Brew";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -330,6 +521,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		3FD74D2030C1DFB6009400C1 /* Build configuration list for PBXNativeTarget "LiveActivityExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3FD74D1E30C1DFB6009400C1 /* Debug */,
+				3FD74D1F30C1DFB6009400C1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		3FDC978B2E2583D40032C6C0 /* Build configuration list for PBXProject "TeaBrew" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
