@@ -96,9 +96,8 @@ class CoredataViewModel: ObservableObject{
     /// If no `Coins` record exists yet, one is created.
     /// - Parameter amount: Number of coins to add (e.g. minutes studied).
     func addCoins(_ amount: Int){
-        // Compute in Int to avoid Int16 overflow, then clamp to Int16 bounds
-        let current = Int(coins?.coins ?? 0)
-        let newValue = Int16(clamping: current + amount)
+        // The overflow-safe math lives in CoinWallet
+        let newValue = CoinWallet.adding(amount, to: coins?.coins ?? 0)
         
         if let coins = coins {
             updateCoins(coins: coins, coinsValue: newValue)
@@ -129,6 +128,65 @@ class CoredataViewModel: ObservableObject{
         // Notify views so the unlocked tea shows up right away
         objectWillChange.send()
         CoreDataModel.shared.updateWhiteTea(tea: tea, whiteTea: whiteTea)
+    }
+    
+    /// Whether a tea is already unlocked (green tea is always available)
+    func isUnlocked(_ kind: TeaKind) -> Bool {
+        switch kind {
+        case .green: return tea?.greenTea ?? true
+        case .black: return tea?.blackTea ?? false
+        case .white: return tea?.whiteTea ?? false
+        }
+    }
+    
+    // MARK: - Actions that use coins
+    // Views call these and only decide how to show the result (alert, haptics).
+    
+    /// Saves a finished study session and gives the reward when it was completed.
+    /// - Parameters:
+    ///   - duration: Length of the session in seconds
+    ///   - isDone: `true` if completed, `false` if cancelled
+    func recordStudySession(duration: Double, isDone: Bool) {
+        createPomodoro(time: duration, timeDate: Date.now, isDone: isDone)
+        if isDone {
+            addCoins(CoinWallet.reward(forStudySeconds: duration))
+        }
+    }
+    
+    /// Pays coins and unlocks a tea.
+    /// - Returns: `.success` if the tea was unlocked, `.notEnough` with the missing amount otherwise
+    @discardableResult
+    func buyTea(_ kind: TeaKind) -> CoinWallet.SpendResult {
+        guard let coins = coins, let tea = tea else {
+            // Records missing: treat as not enough coins
+            return .notEnough(missing: kind.price)
+        }
+        
+        let result = CoinWallet.spend(kind.price, from: coins.coins)
+        if case .success(let newBalance) = result {
+            updateCoins(coins: coins, coinsValue: newBalance)
+            switch kind {
+            case .green: break // always unlocked
+            case .black: updateBlackTea(tea: tea, blackTea: true)
+            case .white: updateWhiteTea(tea: tea, whiteTea: true)
+            }
+        }
+        return result
+    }
+    
+    /// Pays the delete cost and removes a record from the Time Line.
+    /// - Returns: `.success` if deleted, `.notEnough` with the missing amount otherwise
+    @discardableResult
+    func deletePomodoroPaying(_ pomodoro: Pomodoro) -> CoinWallet.SpendResult {
+        let cost = CoinWallet.deleteRecordCost
+        guard let coins = coins else { return .notEnough(missing: cost) }
+        
+        let result = CoinWallet.spend(cost, from: coins.coins)
+        if case .success(let newBalance) = result {
+            updateCoins(coins: coins, coinsValue: newBalance)
+            deletePomodoro(pomodoro)
+        }
+        return result
     }
     
 }

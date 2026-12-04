@@ -158,5 +158,9 @@ struct EditScheduleView: View {
     
 }
 
-
-
+#Preview("Edit schedule") {
+    let viewModel = CoredataViewModel.preview()
+    if let schedule = viewModel.schedules.first {
+        EditScheduleView(schedule: schedule, viewModel: viewModel)
+    }
+}

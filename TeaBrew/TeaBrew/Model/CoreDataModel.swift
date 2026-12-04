@@ -22,6 +22,12 @@ class CoreDataModel{
     private init() {
         persistentContainer = NSPersistentContainer(name: "Model")
         
+        // In Xcode Previews, keep data in memory only:
+        // sample data never mixes with real data and every preview starts clean
+        if ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1" {
+            persistentContainer.persistentStoreDescriptions.first?.url = URL(fileURLWithPath: "/dev/null")
+        }
+        
         persistentContainer.loadPersistentStores { _, error in
             if let error = error {
                 fatalError("Could not load CoreData stack: \(error.localizedDescription)")

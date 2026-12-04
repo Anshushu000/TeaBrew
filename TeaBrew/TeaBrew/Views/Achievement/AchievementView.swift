@@ -77,3 +77,6 @@ struct AchievementView: View {
     }
 }
 
+#Preview("Achievement tab") {
+    AchievementView(viewModel: .preview())
+}

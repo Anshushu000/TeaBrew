@@ -13,7 +13,10 @@ import SwiftUI
 
 private extension TeaTimerAttributes {
     /// Title shown in the activity
-    var title: String { isStudy ? "Study Time" : "Rest Time" }
+    var title: String {
+        if isStudy { return "Study Time" }
+        return isLongRest ? "Long Rest" : "Rest Time"
+    }
     /// SF Symbol for the session type
     var symbol: String { isStudy ? "cup.and.heat.waves.fill" : "leaf.fill" }
 }
@@ -157,7 +160,7 @@ private struct LockScreenView: View {
 
 extension TeaTimerAttributes {
     fileprivate static var preview: TeaTimerAttributes {
-        TeaTimerAttributes(isStudy: true, teaName: "Green Tea")
+        TeaTimerAttributes(isStudy: true, isLongRest: false, teaName: "Green Tea")
     }
 }
 

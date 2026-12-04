@@ -47,3 +47,14 @@ struct TimeLineComponent: View {
     }
 }
 
+#Preview("Record") {
+    let viewModel = CoredataViewModel.preview()
+    // Shows the success and failure styles
+    VStack {
+        ForEach(viewModel.pomodoro) { pomodoro in
+            TimeLineComponent(pomodoro: pomodoro)
+        }
+    }
+    .padding()
+    .background(Color.background)
+}

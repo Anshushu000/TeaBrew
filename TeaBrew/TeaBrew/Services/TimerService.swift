@@ -1,5 +1,5 @@
 //
-//  TimerManager.swift
+//  TimerService.swift
 //  TeaBrew
 //
 //  Created by anshu Li on 02/12/26.
@@ -17,7 +17,7 @@ import UserNotifications
 /// - Switching Study / Rest or switching tabs no longer resets a running timer.
 /// - The end date is saved in `UserDefaults`, so a running timer is restored
 ///   even if the system closes the app while it is in the background.
-final class TimerManager: ObservableObject {
+final class TimerService: ObservableObject {
     
     /// The two kinds of timer in the app
     enum Mode: String, CaseIterable {
@@ -30,9 +30,54 @@ final class TimerManager: ObservableObject {
     /// Duration (in seconds) each running timer was started with
     private var durations: [Mode: Double] = [:]
     
-    private let defaults = UserDefaults.standard
+    /// Where timer state and settings are saved.
+    /// The app uses `.standard`; previews pass their own empty storage.
+    private let defaults: UserDefaults
     
-    init() {
+    // MARK: - Pomodoro cycle
+    // Study and rest alternate; after N completed study sessions the rest is a long rest.
+    // These values are saved in UserDefaults so they survive app restarts.
+    
+    /// Automatically start the next session (study -> rest -> study ...) when one ends
+    @Published var autoStartNext: Bool = false {
+        didSet { defaults.set(autoStartNext, forKey: Keys.autoStartNext) }
+    }
+    /// Number of completed study sessions before a long rest (default 4)
+    @Published var sessionsBeforeLongRest: Int = 4 {
+        didSet { defaults.set(sessionsBeforeLongRest, forKey: Keys.sessionsBeforeLongRest) }
+    }
+    /// Length of the long rest in seconds (default 15 min)
+    @Published var longRestDuration: Double = 900 {
+        didSet { defaults.set(longRestDuration, forKey: Keys.longRestDuration) }
+    }
+    /// Study sessions completed in the current cycle (reset after a long rest)
+    @Published private(set) var completedStudies: Int = 0 {
+        didSet { defaults.set(completedStudies, forKey: Keys.completedStudies) }
+    }
+    
+    /// UserDefaults keys for the cycle settings
+    private enum Keys {
+        static let autoStartNext = "cycle.autoStartNext"
+        static let sessionsBeforeLongRest = "cycle.sessionsBeforeLongRest"
+        static let longRestDuration = "cycle.longRestDuration"
+        static let completedStudies = "cycle.completedStudies"
+    }
+    
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        
+        // Restore the cycle settings (keep the defaults when nothing was saved yet)
+        if defaults.object(forKey: Keys.autoStartNext) != nil {
+            autoStartNext = defaults.bool(forKey: Keys.autoStartNext)
+        }
+        if defaults.object(forKey: Keys.sessionsBeforeLongRest) != nil {
+            sessionsBeforeLongRest = defaults.integer(forKey: Keys.sessionsBeforeLongRest)
+        }
+        if defaults.object(forKey: Keys.longRestDuration) != nil {
+            longRestDuration = defaults.double(forKey: Keys.longRestDuration)
+        }
+        completedStudies = defaults.integer(forKey: Keys.completedStudies)
+        
         // Restore timers that were still running when the app was closed
         for mode in Mode.allCases {
             let savedEnd = defaults.double(forKey: endDateKey(mode))
@@ -48,12 +93,33 @@ final class TimerManager: ObservableObject {
         }
     }
     
-    /// Display name of a tea from its picker index (0 green, 1 black, 2 white)
-    static func teaName(for index: Int) -> String {
-        switch index {
-        case 1: return "Black Tea"
-        case 2: return "White Tea"
-        default: return "Green Tea"
+    
+    // MARK: - Cycle
+    
+    /// `true` when the next (or current) rest should be a long rest
+    var isLongRestDue: Bool {
+        completedStudies >= sessionsBeforeLongRest
+    }
+    
+    /// Rest length to use: the long rest when it's due, otherwise the normal rest
+    /// - Parameter shortRest: The normal rest length selected by the user
+    func restDuration(shortRest: Double) -> Double {
+        isLongRestDue ? longRestDuration : shortRest
+    }
+    
+    /// Counts a completed study session for the cycle
+    func completeStudy() {
+        // Cap the count so it doesn't grow forever if the long rest is skipped
+        completedStudies = min(completedStudies + 1, sessionsBeforeLongRest)
+    }
+    
+    /// Stops the rest timer (finished or cancelled).
+    /// After a long rest the cycle starts over.
+    func endRest() {
+        let wasLongRest = isLongRestDue
+        stop(.rest)
+        if wasLongRest {
+            completedStudies = 0
         }
     }
     
@@ -133,7 +199,12 @@ final class TimerManager: ObservableObject {
         // Make sure there is never more than one TeaBrew activity
         endLiveActivities()
         
-        let attributes = TeaTimerAttributes(isStudy: mode == .study, teaName: teaName)
+        let attributes = TeaTimerAttributes(
+            isStudy: mode == .study,
+            // Lets the Live Activity show "Long Rest" instead of "Rest Time"
+            isLongRest: mode == .rest && isLongRestDue,
+            teaName: teaName
+        )
         let state = TeaTimerAttributes.ContentState(startDate: .now, endDate: endDate)
         // staleDate = endDate: after it, the widget can show "Time's up!" even if the app is not running
         let content = ActivityContent(state: state, staleDate: endDate)
@@ -166,9 +237,11 @@ final class TimerManager: ObservableObject {
         switch mode {
         case .study:
             content.title = "Study Time Ended!"
-            content.subtitle = "It's time to break"
+            // This session will complete the cycle when the count reaches the limit
+            let longRestNext = completedStudies + 1 >= sessionsBeforeLongRest
+            content.subtitle = longRestNext ? "Time for a long break" : "It's time to break"
         case .rest:
-            content.title = "Break Time Ended!"
+            content.title = isLongRestDue ? "Long Break Ended!" : "Break Time Ended!"
             content.subtitle = "It's time to study"
         }
         content.sound = UNNotificationSound.default

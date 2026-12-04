@@ -69,6 +69,6 @@ struct CalendarView: View {
     }
 }
 
-#Preview {
-    CalendarView(viewModel: CoredataViewModel())
+#Preview("Calendar tab") {
+    CalendarView(viewModel: .preview())
 }

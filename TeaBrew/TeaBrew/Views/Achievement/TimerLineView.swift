@@ -12,8 +12,8 @@ struct TimerLineView: View {
     /// Shared view model (used to be two separate ones: one for pomodoro, one for coins)
     @ObservedObject var viewModel: CoredataViewModel
     
-    /// Leaf coins needed to delete one record from the history
-    private let deleteCost: Int16 = 60
+    /// Leaf coins needed to delete one record (defined in CoinWallet)
+    private let deleteCost = CoinWallet.deleteRecordCost
     /// Shows an alert when the user doesn't have enough coins to delete
     @State private var showNotEnoughCoins = false
     
@@ -41,12 +41,8 @@ struct TimerLineView: View {
                         .listRowSeparator(.hidden)
                         .swipeActions {
                             Button {
-                                if let coins = viewModel.coins, coins.coins >= deleteCost{
-                                    viewModel.updateCoins(coins: coins, coinsValue: coins.coins - deleteCost)
-                                    viewModel.deletePomodoro(i)
-                                    viewModel.getPomodoro()
-                                    viewModel.getCoins()
-                                } else {
+                                // Paying and deleting happen in the view model
+                                if case .notEnough = viewModel.deletePomodoroPaying(i) {
                                     showNotEnoughCoins = true
                                 }
                             } label: {
@@ -78,6 +74,10 @@ struct TimerLineView: View {
     }
 }
 
-//#Preview {
-//    TimerLineView()
-//}
+#Preview("Time Line") {
+    TimerLineView(viewModel: .preview(coins: 200))
+}
+
+#Preview("Time Line - empty") {
+    TimerLineView(viewModel: .preview(withHistory: false))
+}

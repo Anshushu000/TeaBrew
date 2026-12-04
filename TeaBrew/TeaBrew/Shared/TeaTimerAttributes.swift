@@ -28,6 +28,8 @@ struct TeaTimerAttributes: ActivityAttributes {
     
     /// `true` for study time, `false` for rest time
     var isStudy: Bool
+    /// `true` for the long rest at the end of a cycle
+    var isLongRest: Bool
     /// Display name of the selected tea, e.g. "Green Tea"
     var teaName: String
 }

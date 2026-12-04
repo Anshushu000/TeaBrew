@@ -10,7 +10,7 @@ import SwiftUI
 struct RestTimerView: View {
     
     /// Shared timer state, so a running rest isn't lost when this view is recreated
-    @ObservedObject var timerManager: TimerManager
+    @ObservedObject var timerService: TimerService
     
     /// Current time, updated every tick to refresh the countdown text
     @State private var now: Date = .now
@@ -36,43 +36,50 @@ struct RestTimerView: View {
             }
             
             // Show the remaining time while running, otherwise the selected duration
-            Text(timeString(from: Int(timerManager.remainingTime(.rest, now: now) ?? selectedRestTime)))
+            // Label for the long rest at the end of a cycle
+            if timerService.isLongRestDue {
+                Text("Long Rest")
+                    .font(.headline)
+                    .foregroundStyle(.leaf)
+            }
+            
+            // Show the remaining time while running, otherwise the rest length that will be used
+            Text(timeString(from: Int(timerService.remainingTime(.rest, now: now) ?? timerService.restDuration(shortRest: selectedRestTime))))
                 .foregroundStyle(.text2)
                 .font(.largeTitle)
             //Countdown Timer
                 .onReceive(timer) { time in
+                    // Only refreshes the text; TimerView handles the end of the rest
                     now = time
-                    // Rest is over (also when it ended while the app was in the background)
-                    if timerManager.remainingTime(.rest, now: time) == 0 {
-                        timerManager.stop(.rest)
-                    }
                 }
             
             
             Button(action: {
-                if timerManager.isRunning(.rest){
-                    timerManager.stop(.rest)
+                if timerService.isRunning(.rest){
+                    // Cancelling a long rest also restarts the cycle
+                    timerService.endRest()
                 }else{
-                    // TimerManager saves the end date and schedules the notification
-                    timerManager.start(.rest, duration: selectedRestTime, teaName: TimerManager.teaName(for: selectedTea))
+                    // TimerService saves the end date and schedules the notification.
+                    // Uses the long rest length when it's due.
+                    timerService.start(.rest, duration: timerService.restDuration(shortRest: selectedRestTime), teaName: TeaKind(index: selectedTea).name)
                 }
             }, label: {
-                Text( timerManager.isRunning(.rest) ? "Cancel" : "Start")
+                Text( timerService.isRunning(.rest) ? "Cancel" : "Start")
                     .bold()
                     .padding()
                     .foregroundStyle(.white)
                     .background(
                         RoundedRectangle(cornerRadius: 10)
                             .frame(width: 150, height: 50)
-                            .foregroundStyle( timerManager.isRunning(.rest) ? .tea1 : .text1)
+                            .foregroundStyle( timerService.isRunning(.rest) ? .tea1 : .text1)
                     )
             })
             // Can't start resting while the study timer is running
-            .disabled(timerManager.isRunning(.study))
-            .opacity(timerManager.isRunning(.study) ? 0.4 : 1)
+            .disabled(timerService.isRunning(.study))
+            .opacity(timerService.isRunning(.study) ? 0.4 : 1)
             
             // Explain why the Start button is disabled
-            if timerManager.isRunning(.study){
+            if timerService.isRunning(.study){
                 Text("Study time is running. Finish or cancel it first.")
                     .font(.footnote)
                     .foregroundStyle(.text2)
@@ -85,6 +92,18 @@ struct RestTimerView: View {
 }
 
 
-//#Preview {
-//    RestTimerView()
-//}
+#Preview("Rest - idle") {
+    RestTimerView(timerService: .preview(), selectedTea: .constant(0), selectedRestTime: .constant(300))
+        .background(Color.background)
+}
+
+#Preview("Rest - long rest due") {
+    // After 4 completed study sessions the next rest is a long rest
+    RestTimerView(timerService: .preview(completedStudies: 4), selectedTea: .constant(0), selectedRestTime: .constant(300))
+        .background(Color.background)
+}
+
+#Preview("Rest - running") {
+    RestTimerView(timerService: .preview(running: .rest), selectedTea: .constant(0), selectedRestTime: .constant(300))
+        .background(Color.background)
+}

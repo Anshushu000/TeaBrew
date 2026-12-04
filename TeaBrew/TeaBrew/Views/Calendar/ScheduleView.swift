@@ -92,3 +92,14 @@ struct ScheduleView: View {
         }
     }
 
+#Preview("Schedule item") {
+    let viewModel = CoredataViewModel.preview()
+    // Tap an item in the canvas to open / close it
+    VStack {
+        ForEach(viewModel.schedules) { schedule in
+            ScheduleView(schedule: schedule, viewModel: viewModel)
+        }
+    }
+    .padding()
+    .background(Color.background)
+}

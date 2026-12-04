@@ -124,6 +124,9 @@ struct NewScheduleView: View {
 }
 
 
-#Preview {
-    NewScheduleView(viewModel: CoredataViewModel())
+#Preview("New schedule") {
+    // NavigationStack so the toolbar (Add button) shows like in the app
+    NavigationStack {
+        NewScheduleView(viewModel: .preview(withSchedules: false))
+    }
 }
